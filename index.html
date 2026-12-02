@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mamsie 65 in Rome</title>
+  <meta name="description" content="Het programma, de praktische info en de paklijst voor de verjaardagsreis naar Rome.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <h1 class="hero__numeral" aria-label="65">
+        <span>L</span><span>X</span><span>V</span>
+      </h1>
+      <p class="hero__title"><span data-naam>Mamsie</span> wordt 65 en we gaan naar Rome</p>
+      <p class="hero__when" id="when">Datum volgt nog</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p id="intro"></p>
+    </section>
+
+    <section class="block" aria-labelledby="programma-kop">
+      <h2 id="programma-kop">Het programma</h2>
+      <ol class="days" id="days"></ol>
+    </section>
+
+    <section class="block block--stone" aria-labelledby="praktisch-kop">
+      <h2 id="praktisch-kop">Praktisch</h2>
+      <dl class="facts" id="facts"></dl>
+    </section>
+
+    <section class="block" aria-labelledby="paklijst-kop">
+      <h2 id="paklijst-kop">Paklijst</h2>
+      <p class="hint">Vink af wat al in de koffer zit. Dit wordt alleen op jouw eigen telefoon of computer onthouden.</p>
+      <ul class="packing" id="packing"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Buon compleanno!</p>
+  </footer>
+
+  <script src="js/trip.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
