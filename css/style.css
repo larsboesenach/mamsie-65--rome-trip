@@ -1,0 +1,1051 @@
+/* ============================================================
+   Mamsie 65 in Rome
+   Volgorde: basis, hero, secties, koffer, reisprogramma,
+   herinneringen, slot, pop-ups, animaties
+   ============================================================ */
+
+
+/* ---------- 1. BASIS ---------- */
+
+:root {
+  --paper: #f5efe3;
+  --ink: #3b2f2a;
+  --terra: #b5573a;
+  --blue: #1f4e79;
+  --olive: #5b6b3a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+}
+
+html,
+body {
+  color: var(--ink);
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  position: relative;
+  overflow-x: clip;
+  background: var(--paper) url("../img/paper.webp") repeat;
+  background-size: 520px auto;
+}
+
+p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+h2 {
+  display: flex;
+  flex-direction: column;
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--olive);
+}
+
+/* Koppen bestaan uit een groene vertaling met daaronder de Italiaanse tekst in blauw */
+.vertaling {
+  display: block;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--olive);
+}
+
+h2 .vertaling,
+.met-vertaling .vertaling {
+  margin-top: 2px;
+}
+
+h2 .italiaans {
+  display: block;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  color: var(--blue);
+}
+
+.kop-rood {
+  font-size: 1.8rem;
+  line-height: 1.1;
+  color: var(--terra);
+}
+
+p.kop-rood {
+  margin: 0 0 .4em;
+}
+
+.eyebrow {
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--terra);
+}
+
+/* Icoontjes (class "ci"): poppen in beeld en wiebelen daarna zachtjes */
+.ci {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  object-fit: contain;
+}
+
+img.ci {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img.ci:not(.pop-in) {
+  opacity: 0;
+}
+
+img.ci.pop-in {
+  opacity: 1;
+  animation: ciPop .7s cubic-bezier(.34, 1.56, .64, 1) both,
+             ciWiggle 3.2s ease-in-out .7s infinite;
+}
+
+/* Blokken die in beeld schuiven bij het scrollen */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 50px, 0);
+  transition: opacity 1s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1);
+}
+
+.reveal.vis {
+  opacity: 1;
+  transform: none;
+}
+
+/* Blokken met icoontjes faden niet als geheel: de icoontjes doen dat zelf */
+.reveal:not(.pic):has(img.ci) {
+  opacity: 1;
+}
+
+/* Sierlijnen tussen de secties */
+.divider {
+  display: block;
+  width: min(88%, 420px);
+  height: auto;
+  margin: 36px auto 8px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+
+.divider.vis {
+  opacity: 1;
+  transform: none;
+}
+
+/* Denkwolkjes: verschijnen na een tik op het icoon ernaast */
+.denkwolk {
+  position: absolute;
+  left: calc(50% + 30px);
+  top: -146px;
+  z-index: 1;
+  display: none;
+  width: 182px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgba(59, 47, 42, .22));
+}
+
+.denkwolk.on {
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.denkwolk.pop {
+  animation: ciPop .7s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+/* Een getikt wolkje staat groot in het midden van het scherm */
+.denkwolk.zoom {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 90;
+  width: min(82vw, 360px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  cursor: zoom-out;
+}
+
+/* Donkere achtergrond achter een vergroot wolkje of polaroid */
+.zoom-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  background: rgba(59, 47, 42, .3);
+}
+
+
+/* ---------- 2. HERO ---------- */
+
+#hero {
+  position: relative;
+  z-index: 5;
+  height: 100svh;
+  overflow-x: clip;
+}
+
+.reload-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 60;
+  width: 72px;
+  height: 72px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform .7s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.reload-btn:hover {
+  transform: scale(1.4) rotate(35deg);
+}
+
+.reload-btn:active {
+  transform: scale(1.12) rotate(20deg);
+  transition-duration: .25s;
+}
+
+.reload-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  will-change: transform;
+}
+
+/* Lagen die met verschillende snelheden meeschuiven bij het scrollen */
+.px-layer {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.sky-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+}
+
+#laag-lucht {
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+#laag-vaticaan {
+  z-index: 2;
+  left: 0;
+  bottom: -14vh;
+  width: 72vw;
+  animation: inUp 3.6s cubic-bezier(.2, .7, .2, 1) .3s both;
+}
+
+#laag-colosseum {
+  z-index: 3;
+  right: 0;
+  bottom: -14vh;
+  width: 74vw;
+  animation: inR 2.4s cubic-bezier(.2, .7, .2, 1) .5s both;
+}
+
+#laag-bloemen {
+  z-index: 4;
+  right: -5%;
+  top: -5%;
+  width: 70%;
+  animation: inTR 2.2s cubic-bezier(.2, .7, .2, 1) .2s both,
+             sway 7s ease-in-out 2.6s infinite;
+}
+
+#laag-feest {
+  z-index: 7;
+  left: 0;
+  bottom: -50vw;
+  width: 62%;
+  animation: inL 2.4s cubic-bezier(.2, .7, .2, 1) .8s both;
+}
+
+.hero-title {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60vw;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-title .px-layer {
+  position: relative;
+  width: 100%;
+}
+
+.hero-gef,
+.hero-mam {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-gef {
+  animation: heroIn 2.2s cubic-bezier(.2, .7, .2, 1) 1.5s both,
+             wave 5s ease-in-out 4s infinite;
+}
+
+.hero-mam {
+  margin-top: -2%;
+  animation: heroIn 2.2s cubic-bezier(.2, .7, .2, 1) 1.8s both,
+             waveMam 5s ease-in-out 4.2s infinite;
+}
+
+
+/* ---------- 3. SECTIES ---------- */
+
+section {
+  position: relative;
+  padding: 72px 0;
+  text-align: center;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  padding: 44px 2rem;
+}
+
+.big-ico {
+  position: relative;
+  height: 120px;
+  margin-bottom: 16px;
+  font-size: 0;
+}
+
+.big-ico .ci {
+  position: relative;
+  z-index: 2;
+  width: 120px;
+  height: 120px;
+}
+
+/* Verhaal: het cadeau met zijn wolkje */
+.verras-wrap {
+  position: relative;
+  width: min(48%, 150px);
+  margin: 0 auto 14px;
+}
+
+.verras-box {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.denkwolk-gift {
+  left: 122px;
+  top: -87px;
+  width: 150px;
+}
+
+/* Tekst met vertaling erboven (Andiamo, Mamsie!) */
+.met-vertaling {
+  display: flex;
+  flex-direction: column;
+}
+
+.scene {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+/* ---------- 4. KOFFER ---------- */
+
+/* Zes icoontjes in twee rijen van drie */
+.tips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 12px;
+  align-items: start;
+  margin-top: 18px;
+  list-style: none;
+}
+
+.tips li {
+  justify-self: center;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.tips .ico {
+  display: block;
+  height: 108px;
+  font-size: 0;
+  transform: rotate(var(--tr, 0deg)) translateX(var(--tx, 0px));
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.tips .ico .ci {
+  width: 108px;
+  height: 108px;
+}
+
+/* Elk icoontje popt op zijn eigen moment (--d wordt in de JavaScript gezet) */
+.tips .ci.pop-in {
+  animation: ciPop .7s cubic-bezier(.34, 1.56, .64, 1) var(--d, 0s) both,
+             ciWiggle 3.2s ease-in-out calc(var(--d, 0s) + .7s) infinite;
+}
+
+.tips-hint {
+  margin: 42px 0 0;
+  font-size: 1.3rem;
+  line-height: 1.1;
+  color: var(--olive);
+}
+
+
+/* ---------- 5. REISPROGRAMMA ---------- */
+
+.programma-intro {
+  padding: 0 24px;
+}
+
+.route-ico .denkwolk-route {
+  left: calc(50% + 53px);
+  top: -70px;
+  width: 150px;
+}
+
+.programma-intro .eyebrow {
+  font-size: 1.8rem;
+}
+
+.timeline {
+  position: relative;
+  width: 100%;
+  margin: 24px auto 0;
+  padding: 0 1rem;
+}
+
+.day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 48px;
+}
+
+/* Banner met "Dag 1" en de datum */
+.day-banner {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(94%, 400px);
+  height: auto;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+
+.day-banner.vis {
+  opacity: 1;
+  transform: none;
+}
+
+/* Icoontjes die half over de banner vallen */
+.day-icons {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: -18px 0 -6px;
+}
+
+.day-icons .ci {
+  display: block;
+  width: 72px;
+  height: 72px;
+}
+
+/* Bij drie icoontjes is het middelste twee keer zo groot */
+.day-icons .ci:nth-child(2):nth-last-child(2) {
+  width: 144px;
+  height: 144px;
+}
+
+.day-1 .day-icons .ci {
+  width: 120px;
+  height: 120px;
+}
+
+.day-content {
+  display: flex;
+  flex-direction: column;
+  padding-top: 26px;
+}
+
+/* Verhaal van de dag: eerst de voorpret, dan de terugblik */
+.story {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.story-kop {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 .2em;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  color: var(--blue);
+}
+
+.story-kop .vertaling {
+  margin: 0 0 .2em;
+}
+
+.story-title {
+  margin: .1em 0 .25em;
+  font-size: 2.4rem;
+  line-height: 1.05;
+  color: var(--terra);
+}
+
+.story p {
+  line-height: 1.3;
+  margin-bottom: .4em;
+}
+
+/* Sierlijn tussen voorpret en terugblik */
+.day-divider {
+  display: block;
+  width: min(80%, 300px);
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: contain;
+  margin: 14px auto 22px;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.day-divider.vis {
+  opacity: 1;
+}
+
+/* Ochtend, middag en avond naast elkaar */
+.day-parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.day-part .ci {
+  display: block;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 4px;
+}
+
+.part-name {
+  margin-bottom: 4px;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--olive);
+}
+
+.part-sum {
+  margin-bottom: 6px;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.activity {
+  padding: 6px 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  border-bottom: 1px dashed rgba(59, 47, 42, .18);
+}
+
+.activity .time {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  color: var(--blue);
+}
+
+/* Foto's van de dag als kleine polaroids; een tik maakt er een grote van */
+.day-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  justify-items: center;
+  align-items: start;
+  margin: 18px 0 6px;
+}
+
+.polaroid {
+  width: 84px;
+  padding: 5px 5px 14px;
+  border: 0;
+  background: #fff;
+  box-shadow: 0 6px 12px rgba(59, 47, 42, .2);
+  cursor: pointer;
+  transform: rotate(var(--r, 0deg));
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.polaroid:nth-child(2):not(.zoom) {
+  margin-top: 16px;
+}
+
+/* Lege polaroid: streepjespatroon tot er een foto in komt */
+.polaroid-img {
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: repeating-linear-gradient(45deg, #f3ecdc 0 6px, #ebe2cd 6px 12px);
+}
+
+.polaroid-img.photo {
+  background-size: cover;
+  background-position: center;
+}
+
+.polaroid-cap {
+  display: block;
+  margin-top: 4px;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  color: var(--terra);
+  text-align: center;
+}
+
+.polaroid.zoom {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 90;
+  width: min(78vw, 300px);
+  margin: 0;
+  padding: 10px 10px 46px;
+  transform: translate(-50%, -50%) rotate(0deg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+  cursor: default;
+}
+
+.polaroid.zoom .polaroid-img:not(.photo) {
+  aspect-ratio: 4 / 4.6;
+}
+
+/* Dag 1: drie liggende foto's over de volle breedte, licht gekanteld */
+.day-1 .polaroid:not(.zoom) {
+  width: 100%;
+  margin: 0;
+  transform: rotate(-2deg);
+}
+
+.day-1 .polaroid:nth-child(2):not(.zoom) {
+  transform: rotate(1.5deg);
+}
+
+.day-1 .polaroid:nth-child(3):not(.zoom) {
+  transform: rotate(-1deg);
+}
+
+.day-1 .polaroid-img.photo {
+  aspect-ratio: 4 / 3;
+}
+
+/* Dag 2: raster van twee breed, de rechterkolom iets lager */
+.day-2 .day-photos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+  max-width: 320px;
+  margin: 18px auto 6px;
+}
+
+.day-2 .polaroid:not(.zoom) {
+  justify-self: center;
+  width: 100%;
+  max-width: 140px;
+  margin: 0;
+}
+
+.day-2 .polaroid:nth-child(even):not(.zoom) {
+  margin-top: 14px;
+}
+
+.day-2 .polaroid-img.photo {
+  aspect-ratio: 4 / 5;
+}
+
+
+/* ---------- 6. HERINNERINGEN ---------- */
+
+#herinneringen {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0 60px;
+  overflow-x: clip;
+}
+
+.mem-head {
+  padding: 0 24px;
+}
+
+.cam-wrap {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 8px;
+}
+
+.cam-wrap .ci {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 92px;
+  height: 92px;
+}
+
+.denkwolk-cam {
+  left: 71px;
+  top: -76px;
+  width: 150px;
+}
+
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 16px;
+  width: 100%;
+  margin-top: 28px;
+  padding: 0 22px;
+}
+
+/* Polaroid; de kanteling (--r, --x, --y) wordt willekeurig gezet in de JavaScript */
+.pic {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 3 / 4.2;
+  padding: 8px 8px 14px;
+  background: #fff;
+  text-align: left;
+  box-shadow: 0 12px 24px rgba(59, 47, 42, .22), 0 2px 4px rgba(59, 47, 42, .12);
+  cursor: pointer;
+}
+
+.pic.reveal {
+  opacity: 0;
+  transform: translate(var(--x, 0px), calc(var(--y, 0px) + 40px)) rotate(var(--r, 0deg));
+  transition: opacity .9s ease, transform 1s cubic-bezier(.2, .7, .2, 1);
+}
+
+.pic.reveal.vis {
+  opacity: 1;
+  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg));
+  transition-delay: calc(var(--i, 0) * .16s);
+}
+
+.pic.reveal.vis:hover,
+.pic.reveal.vis:focus-visible {
+  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(0deg) scale(1.04);
+  transition-delay: 0s;
+  outline: none;
+}
+
+.pic-img {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: repeating-linear-gradient(45deg, #f3ecdc 0 10px, #ebe2cd 10px 20px);
+}
+
+.pic-img .mem-ico {
+  display: block;
+  width: 62%;
+  height: auto;
+  max-height: 78%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.pic-cap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 2px 0;
+  overflow: hidden;
+  font-size: 1.3rem;
+  color: var(--terra);
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+
+/* ---------- 7. SLOT ---------- */
+
+#slot {
+  padding: 24px 0 96px;
+}
+
+.end-foto {
+  display: block;
+  width: min(92%, 460px);
+  height: auto;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(60px) scale(.85);
+  transition: opacity .8s ease, transform 1s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.end-foto.vis {
+  opacity: 1;
+  transform: none;
+}
+
+.end-tekst {
+  margin: 18px 0 0;
+  padding: 0 1rem;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--blue);
+}
+
+
+/* ---------- 8. POP-UPS ---------- */
+
+/* Kaartje bij de koffer-iconen */
+.tip-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(59, 47, 42, .28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+.tip-pop.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tip-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  padding: 58px 54px 60px;
+  background: url("../img/ui/tip-frame.webp") center / 100% 100% no-repeat;
+  text-align: center;
+  backface-visibility: hidden;
+  transform: scale(.6) rotate(-3deg);
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.tip-pop.on .tip-card {
+  transform: scale(1) rotate(-1.5deg);
+}
+
+.tip-ico {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 8px;
+  object-fit: contain;
+}
+
+.tip-t {
+  margin-bottom: 6px;
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--blue);
+}
+
+.tip-b {
+  line-height: 1.4;
+}
+
+/* Vergrote herinneringsfoto: de kaart groeit vanaf zijn plek naar het midden */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+
+.lb[hidden] {
+  display: none;
+}
+
+.lb-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(59, 47, 42, 0);
+  transition: background .5s ease;
+}
+
+.lb-bg.on {
+  background: rgba(59, 47, 42, .3);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.lb-card {
+  position: fixed;
+  overflow: hidden;
+  padding: 10px 10px 46px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+  transition: all .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.lb-img {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 10px;
+  bottom: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e9dfc9;
+}
+
+.lb-ph {
+  max-width: 80%;
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.lb-ph img {
+  display: block;
+  width: 70%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.lb-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 12px;
+  font-size: 1.3rem;
+  color: var(--terra);
+  text-align: center;
+}
+
+.lb-close {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 90;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .2);
+  cursor: pointer;
+}
+
+
+/* ---------- 9. ANIMATIES ---------- */
+
+/* Hero: elke laag komt vanuit zijn eigen hoek binnen.
+   'translate' botst niet met de parallax, die 'transform' gebruikt */
+@keyframes inTR { from { visibility: hidden; translate: 45vw -45vh; } to { visibility: visible; translate: 0 0; } }
+@keyframes inL  { from { visibility: hidden; translate: 0 60vh; }     to { visibility: visible; translate: 0 0; } }
+@keyframes inR  { from { visibility: hidden; translate: 0 60vh; }     to { visibility: visible; translate: 0 0; } }
+@keyframes inUp { from { opacity: 0; translate: 0 25vh; }             to { opacity: .75; translate: 0 0; } }
+@keyframes heroIn { from { opacity: 0; translate: 0 8vh; }            to { opacity: 1; translate: 0 0; } }
+
+/* Bloemen bewegen zachtjes heen en weer */
+@keyframes sway { 0%, 100% { right: -6%; top: -6%; } 50% { right: -2%; top: -2%; } }
+
+/* Gefeliciteerd en Mamsie golven licht op en neer */
+@keyframes wave    { 0%, 100% { translate: 0 0; } 30% { translate: 0 -7%; }  65% { translate: 0 4%; } }
+@keyframes waveMam { 0%, 100% { translate: 0 0; } 30% { translate: 0 -12%; } 65% { translate: 0 7%; } }
+
+/* Icoontjes: inpoppen en daarna wiebelen */
+@keyframes ciPop    { 0% { scale: 0; } 70% { scale: 1.22; } 100% { scale: 1; } }
+@keyframes ciWiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -5deg; } 50% { rotate: 0deg; } 75% { rotate: 5deg; } }
