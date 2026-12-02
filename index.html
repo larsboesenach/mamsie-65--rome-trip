@@ -1,53 +1,1676 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mamsie 65 in Rome</title>
-  <meta name="description" content="Het programma, de praktische info en de paklijst voor de verjaardagsreis naar Rome.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🍕🇮🇹🥂Mamsie 65 jaar 🥂🇮🇹🍕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cinzel:wght@400..900&family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5efe3; --ink:#3b2f2a; --terra:#b5573a; --blue:#1f4e79; --olive:#5b6b3a; --ochre:#c9962e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--paper)}
+  html,body{color:var(--ink);font-family:'Dancing Script',cursive;font-weight:700;-webkit-font-smoothing:antialiased}
+  /* papierachtige achtergrond: fijne vezel-ruis (SVG-filter, ingebouwd), warme vlekjes en een zachte vouw */
+  body{position:relative;overflow-x:clip;background-color:var(--paper);
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .27  0 0 0 0 .18  0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='520'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .45  0 0 0 0 .25  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>"),
+      radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.35),transparent 60%),
+      radial-gradient(rgba(59,47,42,.03) 1px,transparent 1px);
+    background-size:260px 260px,520px 520px,auto,6px 6px}
+  html.lock{overflow:hidden}
+
+  /* ---------- STAGE: de envelop die de pagina wordt ---------- */
+  #stage{position:relative;height:100svh;overflow-x:clip;z-index:5}
+  .sticky{position:relative;height:100vh;height:100svh;width:100%;overflow:visible;perspective:1400px;background:transparent}
+  .env-back{position:absolute;inset:0;background:linear-gradient(160deg,#e6d3a6 0%,#cfb27e 100%);z-index:1}
+  .card{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
+    background:none;will-change:transform;transform:none;overflow:visible}
+  .env-front{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;will-change:transform;
+    background:linear-gradient(170deg,#eadcb8 0%,#dcc597 100%);
+    clip-path:polygon(0 40%,50% 62%,100% 40%,100% 100%,0 100%);box-shadow:0 -6px 18px rgba(59,47,42,.18)}
+  .env-flap{position:absolute;left:0;right:0;top:0;height:42%;z-index:5;transform-origin:50% 0;backface-visibility:hidden;
+    background:linear-gradient(180deg,#f2e6cc 0%,#e7d6b0 100%);clip-path:polygon(0 0,100% 0,50% 100%);box-shadow:0 6px 12px rgba(59,47,42,.12)}
+  .seal{position:absolute;left:50%;top:42%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;z-index:6;
+    background:radial-gradient(circle at 35% 35%,#d86a58,#8e2e22);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:28px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+  .hint{display:none;position:absolute;left:0;right:0;bottom:28px;text-align:center;z-index:7;font-size:13px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--ink);opacity:.8}
+  .hint span{display:block;font-size:20px;margin-top:4px;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  .card-inner{position:relative;z-index:2;text-align:center;max-width:320px;padding:24px 22px;background:rgba(251,247,238,.82);border-radius:6px;box-shadow:0 14px 32px rgba(59,47,42,.22)}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra)}
+  h1{font-size:40px;line-height:1.1;font-weight:normal;margin:12px 0 14px}
+  .card-inner p{font-size:17px;line-height:1.6}
+  h2{font-size:28px;font-weight:normal;margin:8px 0 12px;line-height:1.2}
+  p{font-size:1.4rem;line-height:1.6;margin-bottom:12px}
+
+  /* intro-fotokaartjes */
+  .float{position:absolute;will-change:transform,opacity;z-index:1;cursor:pointer;opacity:0;transform:translate3d(0,30px,0) scale(.5);pointer-events:none;transition:opacity .6s ease,transform .7s cubic-bezier(.34,1.56,.64,1)}
+  .float.show{opacity:1;transform:none;pointer-events:auto}
+  .ph{border:1.5px dashed rgba(59,47,42,.45);background:rgba(255,255,255,.4);color:var(--ink);font:12px/1.3 system-ui,sans-serif;
+    padding:10px;border-radius:4px;box-shadow:0 8px 18px rgba(59,47,42,.12);text-align:left}
+  .ph small{display:block;opacity:.6;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+  .float .ph{border:0;border-radius:2px;background:#fff;padding:7px 7px 26px;box-shadow:0 12px 24px rgba(59,47,42,.22),0 2px 4px rgba(59,47,42,.12);color:var(--ink)}
+  .float .ph{--r:2deg;--s:1;transform:rotate(var(--r)) scale(var(--s));transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+  .float:nth-child(odd) .ph{--r:-2.5deg}
+  .float:hover{z-index:1}
+  /* de tekstkaart blijft altijd boven de foto's, behalve de foto die je net hebt aangeraakt */
+  .float.active{z-index:4}
+  .float:hover .ph,.float.active .ph{--s:1.2}
+  .float.pop .ph{animation:pop .6s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes pop{0%{transform:rotate(var(--r)) scale(1)}40%{transform:rotate(var(--r)) scale(1.28)}70%{transform:rotate(var(--r)) scale(1.15)}100%{transform:rotate(var(--r)) scale(var(--s))}}
+
+  /* herlaad-knop voor het prototype: linksboven */
+  .reload-btn{position:absolute;top:14px;left:14px;z-index:60;width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:20px;line-height:40px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.2);cursor:pointer}
+  .close-btn{position:fixed;top:14px;right:14px;z-index:60;background:var(--ink);color:var(--paper);border:0;border-radius:20px;
+    padding:8px 14px;font:inherit;font-size:13px;box-shadow:0 6px 14px rgba(0,0,0,.2);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+  .close-btn.show{opacity:1;pointer-events:auto}
+
+  /* ---------- SECTIES: gecentreerd, op papier, met omlijsting ---------- */
+  section{position:relative;padding:72px 24px;text-align:center}
+  .frame{position:relative;margin:0 auto;max-width:340px;padding:44px 28px;border:1px solid rgba(59,47,42,.35);background:rgba(245,239,227,.5)}
+  .frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(59,47,42,.16);pointer-events:none}
+  .frame p{font-style:italic}
+  .tips{list-style:none;margin-top:10px}
+  .tips li{padding:12px 0;font-size:16px;line-height:1.5;border-bottom:1px dashed rgba(59,47,42,.22)}
+  .tips li:last-child{border-bottom:none}
+  .tips li .ico{display:block;font-size:40px;line-height:1;margin-bottom:8px;text-align:center}
+  .tips li b{display:block;color:var(--blue);font-weight:700;font-style:normal;margin-bottom:4px}
+
+  .reveal{opacity:0;transform:translate3d(0,50px,0);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.vis{opacity:1;transform:none}
+
+  /* ---------- TIJDLIJN ---------- */
+  .tl{position:relative;margin:24px auto 0;max-width:360px}
+  .tl-day{position:relative;padding:0 0 48px}
+  .tl-day .seg{position:absolute;left:50%;top:42px;bottom:0;width:1px;margin-left:-.5px;
+    background:repeating-linear-gradient(to bottom,var(--terra) 0 5px,transparent 5px 9px);
+    transform:scaleY(var(--p,0));transform-origin:top center;z-index:0}
+  .tl-day .date{position:relative;z-index:1;height:18px;line-height:18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin-bottom:10px}
+  .tl-day .node{position:relative;z-index:1;width:14px;height:14px;margin:0 auto;border-radius:50%;background:var(--paper);border:1.5px solid var(--terra)}
+
+  /* kop van de dag: klikbaar, met een groot icoon als visueel anker */
+  .tl-head{position:relative;z-index:1;display:block;width:100%;margin-top:18px;padding:14px 16px 12px;background:rgba(245,239,227,.72);border:1px solid rgba(59,47,42,.22);
+    border-radius:4px;font:inherit;color:var(--ink);text-align:center;cursor:pointer;box-shadow:0 6px 14px rgba(59,47,42,.1);transition:transform .3s ease,box-shadow .3s ease}
+  .tl-head:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(59,47,42,.16)}
+  .tl-head .big{display:block;font-size:44px;line-height:1;margin-bottom:6px}
+  .tl-head h3{font-size:22px;font-weight:normal;line-height:1.2}
+  .tl-head .sub{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);margin-top:6px}
+  .tl-head .chev{display:inline-block;margin-top:6px;font-size:16px;color:var(--terra);transition:transform .5s ease}
+  .tl-day.open .tl-head .chev{transform:rotate(180deg)}
+
+  /* uitklapbaar paneel: de route schuift naar beneden zodra een dag opengaat */
+  .tl-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+  .tl-day.open .tl-panel{grid-template-rows:1fr}
+  .tl-panel-inner{min-height:0;overflow:hidden}
+  .tl-inner{position:relative;z-index:1;padding:14px 4px 0;background:transparent}
+
+  .tl-part{margin-top:18px}
+  .tl-part .part{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);margin-bottom:6px}
+  .tl-item{font-size:16px;line-height:1.5;padding:8px 0;border-bottom:1px dashed rgba(59,47,42,.18)}
+  .tl-item:last-child{border-bottom:none}
+  .tl-item .ico{display:block;font-size:30px;line-height:1;margin-bottom:6px}
+  .tl-item .time{display:block;font-size:12px;color:var(--blue);letter-spacing:.05em;font-style:italic;margin-bottom:2px}
+  .tl-item.plan{opacity:.92}
+  .tl-item .maybe{font-size:12px;font-style:italic;color:var(--terra)}
+  .tl-lock{font-style:italic;padding:18px 0 6px;font-size:16px}
+  .reveal-btn{margin-top:6px;background:none;border:1px solid var(--terra);color:var(--terra);padding:7px 14px;border-radius:20px;font:inherit;font-size:14px;cursor:pointer}
+  .hidden-surprise{display:none}
+  .hidden-surprise.show{display:block;animation:fadeUp .6s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- HERINNERING: pagina blijft staan, fotoboard schuift horizontaal ---------- */
+  #memories{height:400vh;padding:0}
+  .mem-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-top:20px}
+  .mem-head{padding:0 24px}
+  .mem-viewport{margin-top:28px;overflow:visible}
+  .mem-track{display:flex;align-items:center;gap:18px;padding:0 8vw;will-change:transform}
+  .pic{flex:0 0 66vw;max-width:300px;aspect-ratio:3/4.2;background:#fff;padding:8px 8px 14px;display:flex;flex-direction:column;text-align:left;
+    box-shadow:0 12px 24px rgba(59,47,42,.22),0 2px 4px rgba(59,47,42,.12);
+    transform:translateY(var(--y,0)) rotate(var(--r,0deg));cursor:pointer;
+    transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+  .pic:hover,.pic:focus-visible{transform:translateY(var(--y,0)) rotate(0deg) scale(1.04);outline:none}
+  .pic-img{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:repeating-linear-gradient(45deg,#f3ecdc 0 10px,#ebe2cd 10px 20px);background-size:cover;background-position:center}
+  .pic-img span{background:rgba(255,255,255,.92);padding:8px 10px;border-radius:4px;font:12px/1.35 system-ui,sans-serif;color:var(--ink);text-align:center;max-width:88%}
+  .pic-cap{padding:10px 2px 0;font-size:15px;font-style:italic;text-align:center;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mem-count{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);margin-top:22px}
+  .end{padding:60px 24px 120px;font-style:italic;opacity:.8}
+
+  /* ---------- LIGHTBOX: de kaart groeit naar schermvullend ---------- */
+  .lb{position:fixed;inset:0;z-index:80}
+  .lb[hidden]{display:none}
+  .lb-bg{position:absolute;inset:0;background:rgba(59,47,42,0);transition:background .5s ease}
+  .lb-bg.on{background:rgba(59,47,42,.3);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .lb-card{position:fixed;background:#fff;padding:10px 10px 46px;box-sizing:border-box;overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+  .lb-card.full{padding:0;box-shadow:none}
+  .lb-img{position:absolute;left:10px;right:10px;top:10px;bottom:46px;display:flex;align-items:center;justify-content:center;
+    background-color:#e9dfc9;background-size:cover;background-position:center;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+  .lb-card.full .lb-img{left:0;right:0;top:0;bottom:0}
+  .lb-ph{background:rgba(255,255,255,.9);padding:12px 16px;border-radius:6px;font:13px/1.4 system-ui,sans-serif;color:var(--ink);text-align:center;max-width:80%}
+  .lb-cap{position:absolute;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;justify-content:center;
+    font-style:italic;font-size:16px;color:var(--ink);text-align:center;padding:0 12px;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+  .lb-card.full .lb-cap{height:auto;padding:90px 24px 40px;background:linear-gradient(transparent,rgba(20,14,10,.78));color:#fff;font-size:21px}
+  .lb-close{position:fixed;top:14px;right:14px;z-index:90;background:var(--ink);color:var(--paper);border:0;border-radius:20px;
+    padding:8px 14px;font:inherit;font-size:13px;box-shadow:0 6px 14px rgba(0,0,0,.2);cursor:pointer}
+  /* intro-kaartjes: zelfde layout als de fotoboard-kaartjes */
+  .float .pic{flex:none;width:100%;max-width:none;aspect-ratio:4/4.6;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+  .float .pic-img span{font-size:10px;padding:5px 6px}
+  .float .pic-cap{font-size:12px;padding-top:6px}
+  .float:hover .pic,.float.active .pic{transform:rotate(0deg) scale(1.2)}
+  .float.pop .pic{animation:pop .6s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes pop{0%{transform:rotate(var(--r,0deg)) scale(1)}40%{transform:rotate(var(--r,0deg)) scale(1.28)}70%{transform:rotate(var(--r,0deg)) scale(1.15)}100%{transform:rotate(var(--r,0deg)) scale(1)}}
+  /* headers: Cinzel, vetter dan de bodytekst */
+  h1,h2,h3,.tl-head h3{font-family:'Dancing Script',cursive;font-weight:700;letter-spacing:0;line-height:1.1}
+  h1{font-size:2.6rem}
+  h2{font-size:2.9rem;color:var(--olive);font-weight:700}
+h2 .it-t{display:block;font-size:1.8rem;color:var(--blue);line-height:1.1}
+  .tl-head h3{font-size:19px}
+  .big-ico{font-size:52px;line-height:1;margin-bottom:12px}
+  .eyebrow{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:13px}
+  /* achtergrond: alleen het stippenpatroon */
+  body{background-color:var(--paper) !important;background-image:url("img/paper.webp") !important;background-repeat:repeat !important;background-size:520px auto !important;background-attachment:scroll !important}
+  .shuffle-btn{margin-top:18px;background:none;border:1px solid var(--terra);color:var(--terra);padding:9px 18px;border-radius:20px;font:inherit;font-size:14px;cursor:pointer;position:relative;z-index:3}
+  .shuffle-btn:disabled{opacity:.5;cursor:default}
+  /* parallax-lagen van de landingspagina */
+  .px-box{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+  /* muur met bloemen: loopt over de hele lengte van de pagina, spiegelend herhaald */
+  .wall{display:none;position:absolute;left:0;top:0;width:78vw;aspect-ratio:2/3;background:url("img/hero/wall_single.webp") 0 0/100% 100% no-repeat;z-index:2;pointer-events:none}
+  .px-layer{position:absolute;display:block;height:auto;pointer-events:none;user-select:none;will-change:transform}
+  .hero-title{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:8;width:60vw;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+  .hero-gef{display:block;width:100%;height:auto;user-select:none;opacity:0;animation:heroIn 2.2s cubic-bezier(.2,.7,.2,1) 1.5s both}
+  .hero-mam{display:block;width:100%;height:auto;margin-top:-2%;user-select:none;opacity:0;animation:heroIn 2.2s cubic-bezier(.2,.7,.2,1) 1.8s both}
+  /* intro: elke laag vliegt vanuit zijn hoek naar zijn plek; CSS 'translate' botst niet met de parallax-transform */
+  @keyframes inTR{from{visibility:hidden;translate:45vw -45vh}to{visibility:visible;translate:0 0}}
+  @keyframes inL{from{visibility:hidden;translate:0 60vh}to{visibility:visible;translate:0 0}}
+  @keyframes inR{from{visibility:hidden;translate:0 60vh}to{visibility:visible;translate:0 0}}
+  @keyframes inUp{from{opacity:0;translate:0 25vh}to{opacity:.75;translate:0 0}}
+  @keyframes heroIn{from{opacity:0;translate:0 8vh}to{opacity:1;translate:0 0}}
+  .hero-text{position:absolute;left:0;right:0;top:26%;z-index:6;text-align:center;padding:0 28px;pointer-events:none}
+  .hero-text h1{font-size:34px;margin:10px 0 12px}
+  .hero-text p{font-size:17px;line-height:1.5}
+  
+  /* envelop-opening tijdelijk verborgen; focus op de hero-compositie */
+  #env,#envBase{display:none}
+  /* envelop-lagen: losse afbeeldingen die over elkaar liggen */
+  #env{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+  #env .lyr{position:absolute;left:0;top:0;width:100%;height:100%;display:block;user-select:none}
+  #env .lyr.bottom{top:47.75%;height:61.2%;left:-6%;width:112%}
+  /* lagen gestrekt zodat de papieren randen tot aan de schermrand lopen (gemeten uit de afbeeldingen) */
+  #envBase{position:absolute;left:-6.3%;top:-2.2%;width:112.8%;height:104.5%;z-index:1;display:none;pointer-events:none;user-select:none}
+  #env #envLeft{left:-11%;top:-1.8%;width:115%;height:105.1%}
+  #env #envRight{left:-6%;top:-2%;width:112%;height:104.2%}
+  #flap .flapimg{display:block;width:100%;height:100%;user-select:none}
+  #seal{position:absolute;left:49.4%;top:82.9%;width:min(26vw,260px);height:auto;transform:translate(-50%,-50%);user-select:none}
+  /* schaduw op de klep: masker volgt de vorm van de klep, opacity volgt de hoek in de JS */
+  .flap-shade{position:absolute;inset:0;background:#b08a60;mix-blend-mode:multiply;-webkit-mask:url(img/02_bovenflap.webp) 0 0/100% 100% no-repeat;mask:url(img/02_bovenflap.webp) 0 0/100% 100% no-repeat;opacity:0;pointer-events:none}
+  /* schaduw die de klep op de envelop werpt, net onder de klep */
+  .cast{position:absolute;left:-5%;right:-5%;top:0;height:60%;z-index:4;background:radial-gradient(ellipse at 50% 0%,rgba(30,18,10,.95),transparent 72%);filter:blur(8px);opacity:0;pointer-events:none}
+  /* schaduw begint bij het scharnier (bovenrand van de klep) */
+  
+  #flap{position:absolute;left:-0.9%;top:-9.43%;width:101.9%;height:83.75%;z-index:5;transform-origin:50% 11.26%}
+  
+  
+  
+.ci{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;object-fit:contain}
+.it{margin:.3em 0 .6em}
+.it-t{font-style:italic}
+.tr-btn{all:unset;cursor:pointer;font-size:.8em;text-decoration:underline;text-underline-offset:3px;opacity:.75;margin-left:.3em}
+.tr-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.tr-t{display:block;font-size:.9em;opacity:.8;margin-top:.2em}
+.tr-t[hidden]{display:none}
+.story{margin-top:6px}
+.story-title{margin:.4em 0 .5em}
+.recall-btn{all:unset;cursor:pointer;display:inline-block;margin:14px 0 6px;font-style:italic;text-decoration:underline;text-underline-offset:3px}
+.recall-panel[hidden]{display:none}
+.day-ph{margin:14px 0 0}
+.seal-ico{width:44px;height:44px;object-fit:contain}
+.tl-head:disabled{cursor:default}
+.tl-day.state-sealed .chev{display:none}
+.reload-btn{background:none;border:0;box-shadow:none;padding:0;width:72px;height:72px;font-size:0;line-height:0;cursor:pointer;transform:none;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.reload-btn:hover{background:none;box-shadow:none;transform:scale(1.4) rotate(35deg)}
+.reload-btn:active{transform:scale(1.12) rotate(20deg);transition-duration:.25s}
+.reload-btn img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+/* grotere iconen */
+.tips li .ico{font-size:0;height:92px;margin-bottom:8px}
+.tips li .ico .ci{width:92px;height:92px}
+.tl-head .big{font-size:0;height:96px;margin-bottom:8px}
+.tl-head .big .ci{width:96px;height:96px}
+.tl-item .ico{font-size:0;height:84px;margin-bottom:8px;line-height:0}
+.tl-item .ico .ci{width:84px;height:84px}
+.big-ico{font-size:0;height:120px;margin-bottom:16px}
+.big-ico .ci{width:120px;height:120px}
+/* sierlijk schrift: rode teksten (terracotta) en blauwe teksten */
+.eyebrow,.tl-day .date{font-family:'Dancing Script',cursive;font-weight:700;font-size:30px;line-height:1.1;letter-spacing:0;text-transform:none}
+.tips li b,.tl-item .time{font-family:'Dancing Script',cursive;font-weight:700;font-style:normal;font-size:26px;line-height:1.1;letter-spacing:0}
+/* geen boxen meer: alles staat direct op het papier */
+.frame{background:none;border:0}
+.frame::before{display:none}
+.tl-head{background:none;border:0;box-shadow:none}
+.tl-head:hover{transform:none;box-shadow:none}
+/* sectielabels: icoon of vlag staat boven de tekst, even groot als de andere iconen */
+.eyebrow .ci{display:block;width:92px;height:92px;margin:0 auto 8px;vertical-align:baseline}
+.eyebrow .flag{display:block;font-size:64px;line-height:1;margin-bottom:8px;font-family:system-ui,'Apple Color Emoji','Segoe UI Emoji',sans-serif}
+/* herinneringen: gewoon grid dat mee-scrolt met de pagina, geen horizontale slider meer */
+#memories{height:auto;padding:24px 0 60px}
+.mem-sticky{position:relative;height:auto;overflow:visible;justify-content:flex-start;padding-top:0}
+.mem-viewport{margin-top:28px;overflow:visible}
+.mem-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px;width:100%;box-sizing:border-box;padding:0 22px;transform:none !important;will-change:auto}
+/* polaroids passen in de breedte van het scherm; bijschriften mogen niet de kolom breder maken */
+#memories{overflow-x:clip;overflow-y:visible}
+.mem-track .pic{min-width:0;max-width:100%;width:100%}
+.mem-track .pic-cap{min-width:0}
+.pic{flex:none;width:100%;max-width:none;aspect-ratio:3/4.2}
+.mem-count{display:none}
+.mem-track .pic{transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg))}
+.mem-track .pic:hover,.mem-track .pic:focus-visible{transform:translate(var(--x,0px),var(--y,0px)) rotate(0deg) scale(1.04)}
+/* vertaling altijd zichtbaar, klein, onder de Italiaanse tekst */
+.tr-btn{display:none !important}
+.tr-t[hidden]{display:block !important}
+.tr-t{font-size:12px;line-height:1.4;opacity:.7;margin-top:2px}
+/* sluitpagina-knop rechtsboven verborgen (het element blijft bestaan, de script verwijst ernaar) */
+.close-btn{display:none !important}
+/* 'Dag X' staat als klein kopje boven de datum */
+.tl-day .date{height:auto;min-height:36px;line-height:1.3}
+.tl-day .dag-nr{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+.tl-day .seg{top:60px}
+/* geen tijdlijnlijn meer; dagnummer groot, datum kleiner */
+.tl-day .seg{display:none}
+.tl-day .date{font-size:18px;letter-spacing:0;text-transform:none;min-height:50px;line-height:1.2}
+.tl-day .dag-nr{font-family:'Dancing Script',cursive;font-weight:700;font-size:34px;letter-spacing:0;text-transform:none;opacity:1;margin-bottom:0;line-height:1.1}
+/* stipje onder de datum weg; slotje van verzegelde dagen iets omhoog */
+.tl-day .node{display:none}
+.tl-day.state-sealed .tl-head .big{transform:translateY(-14px)}
+/* dag en datum even groot; het slotje van verzegelde dagen staat boven de dag */
+.tl-day .date{font-size:30px;line-height:1.1;min-height:0}
+.tl-day .dag-nr{font-size:30px;line-height:1.1}
+.tl-day.state-sealed .tl-head .big{display:none}
+.tl-day.state-sealed .date::before{content:'';display:block;width:84px;height:84px;margin:0 auto 6px;background:url(img/icons/icon-padlock.webp) center/contain no-repeat}
+/* herinneringsfoto's verschijnen één voor één als ze in beeld komen */
+.mem-track .pic.reveal{opacity:0;transform:translate(var(--x,0px),calc(var(--y,0px) + 40px)) rotate(var(--r,0deg));transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.mem-track .pic.reveal.vis{opacity:1;transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg));transition-delay:calc(var(--i,0) * .16s)}
+.mem-track .pic.reveal.vis:hover,.mem-track .pic.reveal.vis:focus-visible{transform:translate(var(--x,0px),var(--y,0px)) rotate(0deg) scale(1.04);transition-delay:0s}
+/* hero-teksten reageren op een klik */
+.hero-gef,.hero-mam{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* tekstblokken lopen tot de zijkant, met 2rem binnenmarge */
+.frame{max-width:none;width:100%;padding:44px 2rem}
+section:has(.frame){padding-left:0;padding-right:0}
+.tl{max-width:none;padding:0 2rem}
+/* iconen van de dag, op de plek van het slotje */
+.tl-day .date::before{content:none !important}
+.tl-day .day-icons{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:10px;min-height:72px}
+.tl-day .day-icons .ci{display:block;width:72px;height:72px;margin:0}
+.tl-day.state-sealed .day-icons .ci{width:109px;height:109px}
+/* het middelste icoon van een drieluik is twee keer zo groot */
+.tl-day .day-icons .ci:nth-child(2):nth-last-child(2){width:144px;height:144px}
+/* geen lege ruimte meer: datum sluit aan op de titel */
+.tl-head .big:empty{display:none}
+.tl-head{margin-top:8px}
+.tl-day .day-icons{margin-bottom:4px;min-height:0}
+.tl-day .date{margin-bottom:4px}
+/* datum iets kleiner; het dagnummer in olijfgroen */
+.tl-day .date{font-size:22px}
+.tl-day .dag-nr{color:var(--olive)}
+/* koffer-tips als grid, naast elkaar in plaats van onder elkaar */
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;align-items:start}
+.tips li{border-bottom:0;padding:0}
+/* lege fotoruimte per dag: kleiner en compacter */
+.tl-day .day-ph{margin:10px 0 0 !important;padding:6px 10px !important;max-width:240px;margin-left:auto !important;margin-right:auto !important;font-size:12px !important;line-height:1.3 !important;min-height:0 !important;height:auto !important;aspect-ratio:auto !important}
+.tl-day .day-ph small{margin-bottom:2px}
+/* dagdelen naast elkaar: drie kolommen met icoon, label, samenvatting en de items */
+.tl-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:center;align-items:start}
+.tl-col .ci{display:block;width:78px;height:78px;margin:0 auto 4px}
+.tl-col .part{font-family:'Dancing Script',cursive;font-weight:700;font-size:26px;line-height:1.1;color:var(--olive);margin-bottom:4px;text-transform:none;letter-spacing:0}
+.tl-col .sum{font-size:1.3rem !important;line-height:1.3;margin-bottom:6px;font-style:italic}
+.tl-col .tl-item{padding:6px 0;font-size:13px;line-height:1.3;border-bottom:1px dashed rgba(59,47,42,.18)}
+.tl-col .tl-item .time{font-size:11px;display:block;margin-bottom:2px}
+/* dag 1: het vliegtuig is groter nu het enige icoon is */
+.tl-day:first-child:not(.state-sealed) .day-icons .ci{width:120px;height:120px}
+/* bloemen in de hero bewegen heel subtiel heen en weer, na de intro; margin i.p.v. transform zodat de parallax niet botst */
+@keyframes sway{0%,100%{right:-6%;top:-6%}50%{right:-2%;top:-2%}}
+/* Gefeliciteerd golft licht omhoog en omlaag; Mamsie volgt een moment later */
+@keyframes wave{0%,100%{translate:0 0}30%{translate:0 -7%}65%{translate:0 4%}}
+.hero-gef{animation:heroIn 2.2s cubic-bezier(.2,.7,.2,1) 1.5s both,wave 5s ease-in-out 4s infinite}
+.hero-mam{animation:heroIn 2.2s cubic-bezier(.2,.7,.2,1) 1.8s both,waveMam 5s ease-in-out 4.2s infinite}
+/* Mamsie beweegt iets meer dan Gefeliciteerd */
+@keyframes waveMam{0%,100%{translate:0 0}30%{translate:0 -12%}65%{translate:0 7%}}
+/* sectie-blokken met icoontjes faden niet meer als geheel in: de iconen doen dat zelf */
+.reveal:not(.pic):has(img.ci){opacity:1 !important}
+/* iconen: poppen individueel in als ze in beeld komen, daarna een klein heen-en-weer draaien */
+img.ci:not(.pop-in){opacity:0}
+img.ci.pop-in{opacity:1;animation:ciPop .7s cubic-bezier(.34,1.56,.64,1) both,ciWiggle 3.2s ease-in-out .7s infinite}
+@keyframes ciPop{0%{scale:0}70%{scale:1.22}100%{scale:1}}
+@keyframes ciWiggle{0%{rotate:0deg}25%{rotate:-5deg}50%{rotate:0deg}75%{rotate:5deg}100%{rotate:0deg}}
+/* Klaar voor vertrek: vier kledingiconen op één rij, de middelste twee iets lager (halve cirkel); tekst zit in de pop-up */
+.tips{display:flex;justify-content:center;align-items:flex-start;gap:18px;margin-top:18px}
+.tips li{flex:1 1 0;min-width:0;text-align:center;cursor:pointer;padding:0;border:0}
+.tips li:nth-child(2),.tips li:nth-child(3){margin-top:46px}
+.tips li .ico{height:108px;margin-bottom:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1);transform:rotate(var(--tr,0deg)) translateX(var(--tx,0px))}
+/* elk icoontje popt op zijn eigen moment: 0,2 seconden tussen de iconen; daarna het zachte heen-en-weer */
+.tips li .ci.pop-in{animation:ciPop .7s cubic-bezier(.34,1.56,.64,1) var(--d,0s) both,ciWiggle 3.2s ease-in-out calc(var(--d,0s) + .7s) infinite}
+.tips li .ico .ci{width:108px;height:108px}
+/* pop-up met de tekst van het gekozen icoon, zoals de polaroids */
+.tip-pop{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(59,47,42,.28);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.tip-pop.on{opacity:1;pointer-events:auto}
+.tip-card{position:relative;background:url("img/ui/tip-frame.webp") center/100% 100% no-repeat;padding:58px 54px 60px;max-width:340px;width:100%;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:scale(.6) rotate(-3deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.tip-pop.on .tip-card{transform:scale(1) rotate(-1.5deg)}
+.tip-ico{display:block;width:96px;height:96px;object-fit:contain;margin:0 auto 8px}
+.tip-t{font-family:'Dancing Script',cursive;font-weight:700;font-size:28px;line-height:1.1;color:var(--blue);margin-bottom:6px}
+.tip-b{font-size:1.1rem;line-height:1.4}
+/* polaroid-onderschrift: tekst of icoon, in het midden */
+.mem-track .pic-cap{text-align:center;display:flex;align-items:center;justify-content:center;min-height:44px;font-family:'Dancing Script',cursive;font-weight:700;font-style:normal;font-size:1.3rem;color:var(--terra);white-space:nowrap}
+/* het icoon vervangt de illustratie-tekst in het midden van de foto */
+.mem-track .pic-img .mem-ico{display:block;width:62%;height:auto;max-height:78%;object-fit:contain;margin:0 auto}
+.mem-track .pic-cap .ci{display:block;width:44px;height:44px;margin:0 auto;opacity:1}
+/* sfeerbeeld onder het verhaal: volle breedte, het papier loopt door */
+.scene{margin:28px 0 0;width:100%}
+.scene img{display:block;width:100%;height:auto}
+/* terugblik-dag: het introverhaal (voorpret) staat nu bovenaan, in een eigen blok, gescheiden van de terugblik; de 'Weet je nog'-knop vervalt */
+.tl-inner{display:flex;flex-direction:column}
+.tl-inner .recall-btn{display:none}
+.tl-inner .recall-panel{order:-1;display:block !important;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid rgba(59,47,42,.35)}
+.tl-inner .story{order:0;font-family:'Dancing Script',cursive;font-size:1.35rem;line-height:1.3}
+.tl-inner .story .story-title{font-family:'Dancing Script',cursive;font-weight:700;font-size:1.9rem;line-height:1.1;margin:.2em 0 .4em}
+.tl-inner .story p{font-family:'Dancing Script',cursive;font-size:1.4rem;line-height:1.3;margin-bottom:.4em}
+.tl-inner .story .tr-t{font-family:Marcellus,Georgia,serif}
+.tl-inner .tl-part{order:1}
+.tl-inner .ph.day-ph{order:2}
+/* ontgrendelde dagen: drie mini-polaroids in een halve cirkel; tikken maakt er een gewone polaroid van */
+.dpols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;justify-items:center;align-items:start;margin:18px 0 6px}
+.dpol{width:84px;flex:none;background:#fff;border:0;padding:5px 5px 14px;box-shadow:0 6px 12px rgba(59,47,42,.2);cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.dpols .dpol:nth-child(2){margin-top:16px}
+.dpol-img{display:block;aspect-ratio:1/1;background:repeating-linear-gradient(45deg,#f3ecdc 0 6px,#ebe2cd 6px 12px)}
+.dpol.zoom{position:fixed;left:50%;top:50%;margin:0 !important;width:min(78vw,300px);padding:10px 10px 46px;z-index:90;transform:translate(-50%,-50%) rotate(0deg);box-shadow:0 20px 50px rgba(0,0,0,.35);cursor:default}
+.dpol.zoom .dpol-img{aspect-ratio:4/4.6}
+.dpol-bg{position:fixed;inset:0;background:rgba(59,47,42,.3);z-index:89}
+/* uitgeklapte dag: geen clipping meer, zodat een uitvergrote polaroid over de pagina heen kan */
+.tl-day.open .tl-panel,.tl-day.open .tl-panel-inner{overflow:visible}
+.tl-day.open .tl-panel-inner{overflow:visible !important}
+/* uitvergrote polaroid: zelfde handschrift en kleur als het onderschrift in de kaart */
+.lb-cap{font-family:'Dancing Script',cursive;font-style:normal;font-weight:700;font-size:1.3rem;color:var(--terra)}
+.lb-card.full .lb-cap{font-size:1.9rem;color:#fff}
+/* citroen-scheidingslijn tussen de secties */
+.divider{display:block;width:min(88%,420px);height:auto;margin:36px auto 8px;pointer-events:none}
+/* dagbanners: vervangen de tekst 'Dag X' en de datum; de dag 1-banner is iets breder */
+.tl-day .date{min-height:0;margin-bottom:0}
+.tl-day .dag-banner{display:block;width:min(94%,400px);height:auto;margin:0 auto}
+/* 'Nog even geduld, Mamsie!' verdwijnt overal */
+.tl-day.state-sealed .tl-head h3{display:none}
+.tl-day .date .dag-banner{pointer-events:none}
+/* dagkaart in volgorde: banner eerst, daaronder de iconen (slotje of dagiconen) die er half overheen vallen, dan de titel */
+.tl-day{display:flex;flex-direction:column}
+.tl-day .date{order:0}
+.tl-day .day-icons{order:1;position:relative;z-index:2;margin-top:-18px;min-height:0;margin-bottom:0}
+.tl-day .tl-head{order:2}
+.tl-day .tl-panel{order:3}
+.tl-day.state-sealed .date::before{content:none !important;display:none !important}
+/* ontgrendelde dag: geen icoonrij met de dagdetails meer; de dag opent met het verrassingsverhaal. Het slotje blijft bij verzegelde dagen */
+.tl-day:not(.state-sealed) .day-icons{display:flex}
+.tl-head .chev{display:none}
+/* citroen-scheidingslijn tussen de voorpret en de terugblik, op alle dagen */
+.tl-inner .recall-panel{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.tl-inner .recall-panel::after{content:"";display:block;width:min(80%,300px);aspect-ratio:3/1;margin:14px auto 22px;background:url("img/ui/divider-lemon.webp") center/contain no-repeat}
+/* de ondertitel van de verhaalblokken is de Nederlandse vertaling, zonder de Italiaanse regel en zonder haakjes */
+.tl-day .story .it .sub-nl{display:block;font-family:'Dancing Script',cursive;font-style:normal;font-weight:700;font-size:1.4rem;line-height:1.2;color:var(--olive);margin:0 0 .2em}
+/* titels in het verhaal: vet, rood. Subtitels (boven de titel): vet, blauw. Groter voor beter leesbaar */
+.tl-inner .story .story-title{font-family:'Dancing Script',cursive;font-weight:700;font-size:2.4rem;line-height:1.05;color:var(--terra);margin:.1em 0 .25em}
+.tl-inner .story .it .sub-nl{font-family:'Dancing Script',cursive;font-weight:700;font-size:1.8rem;line-height:1.1;color:var(--blue);margin:0 0 .1em}
+/* de titel van de dag boven de verhalen verdwijnt: de koppen in de verhalen zeggen wat er gebeurt; de pijl blijft als tikbare aanwijzer */
+.tl-day .tl-head h3,.tl-day .tl-head .sub{display:none}
+/* verhaalblokken van de dagen: volle breedte van de pagina, zodat de titels in een regel passen */
+section:has(.tl){padding-left:0;padding-right:0}
+section:has(.tl) > .reveal{padding:0 24px}
+.tl{padding:0 1rem;max-width:none;width:100%}
+.tl-day .tl-inner{padding:14px 0 0}
+.tl-day .story,.tl-day .story p,.tl-day .story .story-title{max-width:none;width:100%}
+/* dagdeel: alleen icoon, label en samenvatting; de tijden met de losse activiteiten vervallen. De polaroids staan boven de dagdelen */
+.tl-col .tl-item{display:none}
+.tl-day:nth-child(2) .tl-col .tl-item{display:block}
+.tl-day:nth-child(2) .tl-panel{grid-template-rows:1fr !important}
+.tl-day:nth-child(2) .tl-head{pointer-events:none;cursor:default}
+.tl-day:nth-child(3) .tl-col .tl-item{display:block}
+.tl-day:nth-child(3) .tl-panel{grid-template-rows:1fr !important}
+.tl-day:nth-child(3) .tl-head{pointer-events:none;cursor:default}
+.tl-day:nth-child(4) .tl-col .tl-item{display:block}
+.tl-day:nth-child(4) .tl-panel{grid-template-rows:1fr !important}
+.tl-day:nth-child(4) .tl-head{pointer-events:none;cursor:default}
+.tl-inner .tl-cols{order:1}
+.tl-inner .dpols{order:2;margin:18px 0 6px}
+/* uitvergrote polaroid komt boven de dagkaarten te staan: het dagdeel-blok maakt geen eigen laag meer */
+.tl-inner{z-index:auto !important}
+
+.end{display:none !important}
+.end-foto{display:block;width:min(92%,460px);height:auto;margin:0 auto;opacity:0;transform:translateY(60px) scale(.85);transition:opacity .8s ease,transform 1s cubic-bezier(.34,1.56,.64,1)}
+.end-foto.vis{opacity:1;transform:none}
+.end-slot{padding:24px 0 96px;text-align:center}
+.end-tekst{font-family:'Dancing Script',cursive;font-weight:700;font-size:2.2rem !important;line-height:1.1;color:var(--blue);margin:18px 0 0;padding:0 1rem}
+/* broodtekst rechtop i.p.v. cursief; lettergroottes; italiaanse kopjes in blauw handschrift */
+.frame p{font-style:normal}
+p{font-size:1.2rem !important;line-height:1.6}
+h2{font-size:30px !important}
+h1{font-size:44px !important}
+.frame .it-t,.frame p > i{font-family:'Dancing Script',cursive;font-style:normal;font-weight:700;font-size:2.4rem;line-height:1.1;color:var(--blue)}
+/* alle tekst rechtop: geen cursief meer, ook niet in kopjes, vertalingen en bijschriften */
+*,*::before,*::after{font-style:normal !important}
+/* 'Una piccola sorpresa' in dezelfde rode titelstijl als de verhaalblokken */
+.frame .it-t{color:var(--terra)}
+/* pasta en schoenen iets lager, en de vier koffer-iconen iets verder uit elkaar */
+.tips{gap:16px}
+.tips li:nth-child(2),.tips li:nth-child(3){margin-top:150px}
+.tips li:nth-child(2){justify-self:end;margin-right:22px}
+.tips li:nth-child(3){justify-self:start;margin-left:22px}
+/* tweede rij: de jurk onder de jas, de zonnebril onder de paraplu */
+.tips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px;align-items:start}
+.tips li:nth-child(5){grid-column:1;grid-row:2}
+.tips li:nth-child(6){grid-column:4;grid-row:2}
+/* koffer-tips in een raster van 2 kolommen en 3 rijen: jas naast paraplu, pasta naast schoen, jurk naast zonnebril */
+.tips{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
+.tips li{margin-top:0 !important;justify-self:center !important;margin-left:0 !important;margin-right:0 !important}
+.tips li:nth-child(1){grid-column:1;grid-row:1}
+.tips li:nth-child(4){grid-column:2;grid-row:1}
+.tips li:nth-child(2){grid-column:1;grid-row:2}
+.tips li:nth-child(3){grid-column:2;grid-row:2}
+.tips li:nth-child(5){grid-column:1;grid-row:3}
+.tips li:nth-child(6){grid-column:2;grid-row:3}
+/* koffer-tips in een raster van 3 kolommen breed en 2 rijen hoog: boven jas, pasta en paraplu; onder jurk, schoen en zonnebril */
+.tips{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px}
+.tips li:nth-child(1){grid-column:1;grid-row:1}
+.tips li:nth-child(2){grid-column:2;grid-row:1}
+.tips li:nth-child(4){grid-column:3;grid-row:1}
+.tips li:nth-child(5){grid-column:1;grid-row:2}
+.tips li:nth-child(3){grid-column:2;grid-row:2}
+.tips li:nth-child(6){grid-column:3;grid-row:2}
+/* klein groen subtitel onder elk van de zes iconen */
+.tips li::after{display:block;margin-top:6px;font-family:'Dancing Script',cursive;font-weight:700;font-size:1.2rem;line-height:1.1;color:var(--olive);text-align:center}
+.tips li:nth-child(1)::after{content:"Warm én koud"}
+.tips li:nth-child(2)::after{content:"Ruimte voor pasta"}
+.tips li:nth-child(3)::after{content:"Veel lopen"}
+.tips li:nth-child(4)::after{content:"Voor als het omslaat"}
+.tips li:nth-child(5)::after{content:"Het spannende event"}
+.tips li:nth-child(6)::after{content:"Lekker weer"}
+/* geen tekst meer onder de losse iconen; wel één hint onder het hele raster */
+.tips li::after{display:none !important}
+.tips::after{content:"Klik op een icoontje";grid-column:1 / -1;grid-row:3;margin-top:14px;text-align:center;font-family:'Dancing Script',cursive;font-weight:700;font-size:1.3rem;line-height:1.1;color:var(--olive)}
+/* kleuren van de twee kopjes omgewisseld: 'Una piccola sorpresa' blauw en kleiner, '65 jaar jong' rood */
+.frame .it-t{color:var(--blue);font-size:1.8rem}
+.frame p > i{color:var(--terra)}
+/* alle vertalingen tussen haakjes (ook 'Het goede leven') in het groene handschrift */
+.tr-t,.tl-inner .story .tr-t{display:block !important;font-family:'Dancing Script',cursive;font-weight:700;font-size:1.3rem;line-height:1.2;color:var(--olive);opacity:1;margin-top:2px}
+/* vertaling tussen groene haakjes, kleiner, onder de Italiaanse term */
+.tl-inner .story .it .sub-nl,.tl-day .story .it .sub-nl{display:block;font-family:'Dancing Script',cursive;font-style:normal;font-weight:700;font-size:1.3rem;line-height:1.2;color:var(--olive);margin:0 0 .2em}
+/* 'Koffer gepakt, avontuur in zicht!' in de blauwe, grotere kopstijl; het rode 'Klaar voor vertrek'-label vervalt */
+.kop-blauw{font-family:'Dancing Script',cursive;font-style:normal;font-weight:700;font-size:1.8rem;line-height:1.1;color:var(--blue);margin:0 0 .4em}
+/* zelfde grootte als de kopjes erboven */
+.frame p.kop-blauw{font-size:1.8rem !important;line-height:1.1;color:var(--terra)}
+/* op elke dag: de Italiaanse term staat in de blauwe kopstijl, boven de rode titel; de vertaling blijft in groene haakjes */
+.tl-inner .story{display:flex;flex-direction:column}
+.tl-inner .story .it{order:-1;font-family:'Dancing Script',cursive;font-style:normal;font-weight:700;font-size:1.8rem;line-height:1.1;color:var(--blue);margin:0 0 .2em}
+.tl-inner .story .story-title{order:0}
+/* proef: de groene vertaling boven de Italiaanse term */
+.tl-inner .story .it{display:flex;flex-direction:column}
+.tl-inner .story .it .sub-nl{order:-1}
+/* overal dezelfde volgorde: eerst de groene vertaling, dan de Italiaanse term in blauw */
+.frame h2{display:flex;flex-direction:column}
+.frame h2 .tr-t,.frame p > .tr-t{order:-1}
+.frame p:has(> .tr-t){display:flex;flex-direction:column}
+/* alle koppen (ook reisprogramma en 'vier dagen vol geluk'): eerst de groene vertaling, dan de Italiaanse term in blauw */
+h2{display:flex;flex-direction:column}
+h2 .tr-t{order:-1}
+h2 .it-t{font-family:'Dancing Script',cursive;font-style:normal;font-weight:700;font-size:1.8rem;line-height:1.1;color:var(--blue)}
+/* het slotje van verzegelde dagen schuift iets omhoog, tot tegen de dagbanner aan */
+.tl-day.state-sealed .day-icons{margin-top:-40px}
+/* dag 1: de inhoud klapt zonder in- en uitklap-animatie open en dicht */
+.tl-day:nth-child(1) .tl-panel{transition:none !important;grid-template-rows:1fr !important}
+/* alle dagen: de inhoud klapt zonder in- en uitklap-animatie open en dicht */
+.tl-day .tl-panel{transition:none !important}
+/* reisfoto onder de voorpret van dag 1: polaroid, tik om te vergroten */
+.trip-dpol:not(.zoom){width:200px;margin:16px auto 6px;transform:rotate(-2deg)}
+.trip-dpol .dpol-img{display:block;aspect-ratio:4/3;background:url("img/ui/trip-klm.webp") center/cover no-repeat}
+.trip-cap{display:block;margin-top:8px;font-family:'Dancing Script',cursive;font-weight:700;font-size:1.4rem;line-height:1.1;color:var(--terra);text-align:center}
+/* het cadeau boven de kleine verassing, gecentreerd */
+.verras-box{display:block;width:100%;height:auto;margin:0}
+/* het cadeau met zijn praatwolkje: de wolk verschijnt een seconde nadat de sectie in beeld komt */
+.verras-wrap{position:relative;width:min(48%,150px);margin:0 auto 14px}
+.verras-wrap .verras-box{position:relative;z-index:2}
+.denkwolk.denkwolk-gift{left:122px;top:-87px;width:150px}
+/* scheidingslijnen: rustige fade-in zodra ze in beeld komen */
+img.divider{opacity:0;transform:translateY(12px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+img.divider.vis{opacity:1;transform:none}
+.tl-inner .recall-panel::after{opacity:0;transition:opacity 1.2s ease}
+.tl-inner .recall-panel.vis::after{opacity:1}
+/* per dag een eigen scheidingslijn tussen voorpret en terugblik; dag 4 houdt de citroen */
+.tl-day:nth-child(1) .recall-panel::after{background-image:url("img/ui/div-olijf.webp")}
+.tl-day:nth-child(2) .recall-panel::after{background-image:url("img/ui/div-koffie.webp")}
+.tl-day:nth-child(3) .recall-panel::after{background-image:url("img/ui/div-zegel.webp")}
+/* minder ruimte tussen de dagiconen en de dagtitel, op elke dag */
+.tl-day .tl-head{margin-top:0 !important;padding-top:0 !important}
+.tl-day .day-icons{margin-bottom:-6px !important}
+/* koffer: de denkwolk verschijnt rechtsboven het koffertje, na een tik */
+.big-ico.koffer-ico{position:relative}
+.denkwolk{position:absolute;left:calc(50% + 30px);top:-146px;width:182px;height:auto;display:none;pointer-events:none;z-index:1}
+.denkwolk.on{display:block;pointer-events:auto;cursor:pointer}
+/* lichte schaduw die de vorm van de wolk volgt */
+.denkwolk{filter:drop-shadow(0 6px 8px rgba(59,47,42,.22))}
+/* uitvergroot in het midden van het scherm, zoals de polaroids; een tik maakt hem weer klein */
+.denkwolk.zoom{position:fixed !important;left:50% !important;top:50% !important;width:min(82vw,360px) !important;height:auto !important;transform:translate(-50%,-50%) !important;z-index:90 !important;cursor:zoom-out}
+.koffer-ico img.ci{position:relative;z-index:2}
+/* camera: de denkwolk verschijnt rechtsboven het cameraatje, na een tik */
+.cam-wrap{display:block;position:relative;width:92px;height:92px;margin:0 auto 8px}
+.cam-wrap .ci{display:block;width:92px;height:92px;margin:0;position:relative;z-index:2}
+.denkwolk.denkwolk-cam{left:71px;top:-76px;width:150px}
+/* reisprogramma: de denkwolk verschijnt rechtsboven het routeicoon, na een tik */
+.big-ico.route-ico{position:relative}
+.route-ico img.ci{position:relative;z-index:2}
+.denkwolk.denkwolk-route{left:calc(50% + 53px);top:-70px;width:150px}
+.denkwolk.pop{animation:ciPop .7s cubic-bezier(.34,1.56,.64,1) both}
+/* dagbanners: rustige fade-in zodra de dag in beeld komt */
+.tl-day .date{opacity:0;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tl-day .date.vis{opacity:1;transform:none}
+/* 65 jaar jong, koffer gepakt en het reisprogramma: allemaal 1,8 rem */
+.frame p > i{font-size:1.8rem !important;line-height:1.1}
+.frame p.kop-blauw{font-size:1.8rem !important}
+.eyebrow.reisprogramma-label{font-size:1.8rem !important;line-height:1.1}
+</style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero__inner">
-      <h1 class="hero__numeral" aria-label="65">
-        <span>L</span><span>X</span><span>V</span>
-      </h1>
-      <p class="hero__title"><span data-naam>Mamsie</span> wordt 65 en we gaan naar Rome</p>
-      <p class="hero__when" id="when">Datum volgt nog</p>
+
+<button class="close-btn" id="closeBtn">Sluit pagina</button>
+
+<!-- STAGE: de envelop opent op scroll en de pagina komt eruit -->
+<div id="stage">
+  <button class="reload-btn" aria-label="Pagina herladen" title="Pagina herladen" onclick="history.scrollRestoration='manual';window.scrollTo(0,0);location.reload()"><img src="img/herlaad-zegel-v3.webp" alt=""></button>
+  <div class="sticky" id="sticky">
+    
+
+    <img class="lyr" id="envBase" src="img/01_papieren_basis.webp" alt="">
+    <div class="card" id="card">
+      <div class="px-box">
+        <div class="sky-bg" style="position:absolute;left:0;right:0;top:0;overflow:visible;z-index:1"><img class="px-layer" data-depth="0.3" style="position:absolute;left:0;top:0;width:100%;height:auto;display:block" src="img/hero/lucht-achtergrond.webp" alt=""></div>
+        <div class="wall" aria-hidden="true"></div>
+        <img class="px-layer" data-depth="0.25" style="z-index:2;left:0;top:auto;bottom:-14vh;width:72vw;animation:inUp 3.6s cubic-bezier(.2,.7,.2,1) .3s both" src="img/hero/12_vaticaan.webp" alt="">
+        <img class="px-layer" data-depth="0.15" style="z-index:3;left:auto;right:0;top:auto;bottom:-14vh;width:74vw;animation:inR 2.4s cubic-bezier(.2,.7,.2,1) .5s both" src="img/hero/13_colosseum_tuin.webp" alt="">
+        <img class="px-layer" data-depth="0.1" style="z-index:4;right:-5%;top:-5%;width:70%;animation:inTR 2.2s cubic-bezier(.2,.7,.2,1) .2s both,sway 7s ease-in-out 2.6s infinite" src="img/hero/09_bloemen_rechtsboven.webp" alt="">
+        <img class="px-layer" data-depth="0.05" style="z-index:7;left:0;top:auto;bottom:-50vw;width:62%;animation:inL 2.4s cubic-bezier(.2,.7,.2,1) .8s both" src="img/hero/14_feest.webp" alt="">
+      <div class="hero-title">
+        <div class="px-layer" data-depth="0.08" style="position:relative;width:100%"><img class="hero-gef" src="img/hero/10_gefeliciteerd.webp" alt="Gefeliciteerd!"></div>
+        <div class="px-layer" data-depth="0.12" style="position:relative;width:100%"><img class="hero-mam" src="img/hero/11_mamsie_65.webp" alt="Mamsie, met je 65e verjaardag"></div>
+      </div>
+      </div>
     </div>
-  </header>
 
-  <main>
-    <section class="intro">
-      <p id="intro"></p>
-    </section>
+    <div class="envbox" id="env">
+      
+      <img class="lyr" id="envLeft" src="img/05_linkervouw.webp" alt="">
+      <img class="lyr" id="envRight" src="img/04_rechtervouw.webp" alt="">
+      <img class="lyr bottom" src="img/03_ondervouw.webp" alt="">
+      <div class="cast" id="cast"></div>
+      <div id="flap"><img class="flapimg" src="img/02_bovenflap.webp" alt=""><div class="flap-shade" id="flapShade"></div><img id="seal" src="img/06_lakzegel_65.webp" alt=""></div>
+    </div>
+    
+    <div class="hint" id="hint">Scroll om verder te gaan<span>&#8595;</span></div>
+  </div>
+</div>
 
-    <section class="block" aria-labelledby="programma-kop">
-      <h2 id="programma-kop">Het programma</h2>
-      <ol class="days" id="days"></ol>
-    </section>
+<main id="site">
 
-    <section class="block block--stone" aria-labelledby="praktisch-kop">
-      <h2 id="praktisch-kop">Praktisch</h2>
-      <dl class="facts" id="facts"></dl>
-    </section>
+  <!-- VERHAAL -->
+  <section>
+    <div class="frame reveal">
+            <div class="verras-wrap"><img class="ci verras-box" src="img/ui/gift-box.webp" alt="Een open cadeau met een rood lint en confetti"><img class="denkwolk denkwolk-gift" src="img/ui/denkwolk-gift.webp" alt="Alles is een verrassing! Enn… klikken van icoontjes ook.."></div>
+      <h2><span class="it-t">Una piccola sorpresa…</span> <button class="tr-btn" type="button">Tik voor de vertaling</button><span class="tr-t" hidden>(Een kleine verrassing…)</span></h2>
+      <p><i>65 jaar jong!</i><br><i>Hoog tijd voor la dolce vita!</i> <button class="tr-btn" type="button">Tik voor de vertaling</button></p>
+      <p>Lieve Mamsie,</p>
+      <p>Je wilde al zo lang naar Rome. En aangezien 65 worden niet zomaar voorbij mag gaan, vonden wij het tijd om daar eindelijk eens werk van te maken.</p>
+      <p>Vier dagen Italiaanse straatjes, lekkere wijntjes en waarschijnlijk nét iets te veel pasta en tiramisu. Gelukkig tellen calorieën niet als je jarig bent.</p>
+      <p>We vinden het ontzettend leuk om dit samen met jou te beleven. Wat we allemaal voor je in petto hebben, blijft nog even geheim.</p>
+      <p>Jij hoeft alleen maar te genieten. De rest regelen wij.</p>
+      <p><i>Andiamo, Mamsie!</i> <button class="tr-btn" type="button">Tik voor de vertaling</button><span class="tr-t" hidden>(Kom, Mamsie, we gaan!)</span></p>
+      <p>Veel liefs van ons ♥</p>
+    </div>
+    <figure class="scene reveal"><img src="img/ui/scene-trastevere-dome.webp" alt="Straatje met een terras en uitzicht op de koepel van Sint-Pieter"></figure>
+    <img class="divider" src="img/ui/div-olijf.webp" alt="">
+  </section>
 
-    <section class="block" aria-labelledby="paklijst-kop">
-      <h2 id="paklijst-kop">Paklijst</h2>
-      <p class="hint">Vink af wat al in de koffer zit. Dit wordt alleen op jouw eigen telefoon of computer onthouden.</p>
-      <ul class="packing" id="packing"></ul>
-    </section>
-  </main>
+  <!-- KOFFER -->
+  <section>
+    <div class="frame reveal">
+      <div class="big-ico koffer-ico"><img class="ci" src="img/icons/icon-suitcase.webp" alt=""><img class="denkwolk" src="img/ui/denkwolk.webp" alt="Oeh, ik hoop dat ik alles heb gepakt."></div>
+      <h2><span class="it-t">Pronta per partire?</span> <button class="tr-btn" type="button">Tik voor de vertaling</button><span class="tr-t" hidden>(Klaar voor vertrek?)</span></h2>
+      <p class="kop-blauw">Koffer gepakt, avontuur in zicht!</p>
+      <p>Als het goed is, heb je alles ingepakt, Mamsie. En dat zonder te weten waar je naartoe ging. Best knap!</p>
+      <p>Waarom die nette outfit mee moest? Daar kom je vanzelf achter…</p>
+      <p>Hopelijk is er nog wat ruimte over voor Italiaanse vondsten!</p>
+      <ul class="tips">
+        <li class="reveal"><span class="ico"><img class="ci" src="img/icons/icon-coat.webp" alt=""></span><b>Warm én koud.</b> 's Middags zacht, 's avonds fris. Een jas en een sjaal.</li>
+        <li class="reveal"><span class="ico"><img class="ci" src="img/icons/icon-pasta.webp" alt=""></span><b>Een broek met ruimte.</b> We gaan veel lekkers eten.</li>
+        <li class="reveal"><span class="ico"><img class="ci" src="img/icons/icon-walking-boots.webp" alt=""></span><b>Comfortabele schoenen.</b> Veel lopen, en één dag op de fiets.</li>
+        <li class="reveal"><span class="ico"><img class="ci" src="img/icons/icon-umbrella.webp" alt=""></span><b>Een paraplu.</b> Voor als het weer omslaat.</li>
+        <li class="reveal"><span class="ico"><img class="ci" src="img/icons/icon-evening-dress.webp" alt=""></span><b>Een mooie outfit.</b> Voor het spannende event.</li>
+        <li class="reveal"><span class="ico"><img class="ci" src="img/icons/icon-sunglasses.webp" alt=""></span><b>Je zonnebril.</b> Er wordt lekker weer verwacht.</li>
+      </ul>
+    </div>
+  </section>
 
-  <footer class="footer">
-    <p>Buon compleanno!</p>
-  </footer>
+  <img class="divider" src="img/ui/div-zon.webp" alt="">
+  <!-- TIJDLIJN: dag voor dag, uitklapbaar -->
+  <section>
+    <div class="reveal">
+      <div class="big-ico route-ico"><img class="ci" src="img/icons/icon-route-map.webp" alt=""><img class="denkwolk denkwolk-route" src="img/ui/denkwolk-route.webp" alt="Wat voor leuks staat er op de planning?!"></div>
+      <h2><span class="it-t">Quattro giorni di felicità</span> <button class="tr-btn" type="button">Tik voor de vertaling</button><span class="tr-t" hidden>(Vier dagen vol geluk)</span></h2>
+      <div class="eyebrow reisprogramma-label">Het reisprogramma</div>
+      <p>Vier dagen op z’n Italiaans. Een beetje cultuur, een beetje avontuur en vooral heel veel genieten.</p>
+      <p>Iedere dag onthullen we een nieuw hoofdstuk van jouw verjaardagsweekend. Geduld is een schone zaak, Mamsie. Ook in Italië!</p>
+    </div>
+    <div class="tl" id="tl"></div>
+  </section>
 
-  <script src="js/trip.js"></script>
-  <script src="js/main.js"></script>
+  <img class="divider" src="img/ui/div-bloem.webp" alt="">
+  <!-- HERINNERING: horizontaal fotoboard, pagina staat vast tot de foto's op zijn -->
+  <section id="memories">
+    <div class="mem-sticky" id="memSticky">
+      <div class="mem-head reveal">
+        <div class="eyebrow"><span class="cam-wrap"><img class="ci" src="img/icons/icon-camera.webp" alt=""><img class="denkwolk denkwolk-cam" src="img/ui/denkwolk-camera.webp" alt="Zoveel mooie herinneringen! Goed dat we veel foto's hebben!"></span> Herinnering</div>
+        <h2><span class="it-t">Ricordi di Roma</span> <button class="tr-btn" type="button">Tik voor de vertaling</button><span class="tr-t" hidden>(Herinneringen aan Rome)</span></h2>
+      </div>
+      <div class="mem-viewport">
+        <div class="mem-track" id="memTrack">
+          <div class="pic" role="button" tabindex="0" style="--r:-3deg;--y:-10px" data-ph="Illustratie: Colosseum bij zonsondergang" data-caption="Foto 1 · Colosseum bij zonsondergang 🌅" data-img="">
+            <div class="pic-img"><span>🎨 Illustratie: Colosseum bij zonsondergang</span></div>
+            <div class="pic-cap">Colosseum</div>
+          </div>
+          <div class="pic" role="button" tabindex="0" style="--r:2.4deg;--y:8px" data-ph="Illustratie: Trevi-fontein 's avonds" data-caption="Foto 2 · Trevi-fontein 's avonds ⛲" data-img="">
+            <div class="pic-img"><span>🎨 Illustratie: Trevi-fontein 's avonds</span></div>
+            <div class="pic-cap"><img class="ci" src="img/icons/icon-trevi-fountain.webp" alt=""></div>
+          </div>
+          <div class="pic" role="button" tabindex="0" style="--r:-1.6deg;--y:-4px" data-ph="Illustratie: Sint-Pieterskoepel vanaf de Tiber" data-caption="Foto 3 · Sint-Pieterskoepel vanaf de Tiber 🌉" data-img="">
+            <div class="pic-img"><span>🎨 Illustratie: Sint-Pieterskoepel vanaf de Tiber</span></div>
+            <div class="pic-cap"><img class="ci" src="img/icons/icon-st-peters-basilica.webp" alt=""></div>
+          </div>
+          <div class="pic" role="button" tabindex="0" style="--r:3.2deg;--y:12px" data-ph="Illustratie: Trastevere, smalle straatjes" data-caption="Foto 4 · Trastevere, smalle straatjes 🏘️" data-img="">
+            <div class="pic-img"><span>🎨 Illustratie: Trastevere, smalle straatjes</span></div>
+            <div class="pic-cap"><img class="ci" src="img/icons/icon-trastevere.webp" alt=""></div>
+          </div>
+          <div class="pic" role="button" tabindex="0" style="--r:-2.7deg;--y:-8px" data-ph="Illustratie: Pantheon van buiten" data-caption="Foto 5 · Pantheon van buiten 🏛️" data-img="">
+            <div class="pic-img"><span>🎨 Illustratie: Pantheon van buiten</span></div>
+            <div class="pic-cap">Pantheon</div>
+          </div>
+          <div class="pic" role="button" tabindex="0" style="--r:1.8deg;--y:6px" data-ph="Illustratie: Piazza Navona met fonteinen" data-caption="Foto 6 · Piazza Navona met fonteinen 🎨" data-img="">
+            <div class="pic-img"><span>🎨 Illustratie: Piazza Navona met fonteinen</span></div>
+            <div class="pic-cap"><img class="ci" src="img/icons/icon-restaurant-terrace.webp" alt=""></div>
+          </div>
+          <div class="pic" role="button" tabindex="0" style="--r:-2.1deg;--y:-6px" data-ph="Illustratie: Carbonara op een houten tafel" data-caption="Foto 7 · Carbonara op een houten tafel 🍝" data-img="">
+            <div class="pic-img"><span>🎨 Illustratie: Carbonara op een houten tafel</span></div>
+            <div class="pic-cap"><img class="ci" src="img/icons/icon-pasta.webp" alt=""></div>
+          </div>
+          <div class="pic" role="button" tabindex="0" style="--r:2.6deg;--y:10px" data-ph="Illustratie: Gianicolo met uitzicht over Rome" data-caption="Foto 8 · Gianicolo met uitzicht over Rome 🌇" data-img="">
+            <div class="pic-img"><span>🎨 Illustratie: Gianicolo met uitzicht over Rome</span></div>
+            <div class="pic-cap">Gianicolo</div>
+          </div>
+        </div>
+      </div>
+      <div class="mem-count" id="memCount">Foto 1 van 8 · tik om te vergroten 👆</div>
+    </div>
+  </section>
+
+  <div class="end"><img class="ci" src="img/icons/icon-pizza.webp" alt=""> Tot de volgende reis. 🇮🇹</div>
+
+  <section class="end-slot">
+    <img class="end-foto" src="img/ui/foto-einde.webp" alt="Mam met familie en vrienden, met taart en glazen wijn">
+    <p class="end-tekst">Op nog vele jaren en mooie reisjes!</p>
+    <img class="divider" src="img/ui/div-zegel.webp" alt="">
+  </section>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" hidden>
+  <div class="lb-bg" id="lbBg"></div>
+  <div class="lb-card" id="lbCard">
+    <div class="lb-img" id="lbImg"><div class="lb-ph" id="lbPh"></div></div>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+  <button class="lb-close" id="lbClose">Sluiten ✕</button>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), card = $('card'), front = $('env'), back = $('envBack'),
+        flap = $('flap'), shade = $('flapShade'), cast = $('cast'), seal = $('seal'), hint = $('hint'), closeBtn = $('closeBtn');
+  const memSec = $('memories'), memTrack = $('memTrack'), memCount = $('memCount');
+  const lb = $('lb'), lbBg = $('lbBg'), lbCard = $('lbCard'), lbImg = $('lbImg'), lbPh = $('lbPh'), lbCap = $('lbCap'), lbClose = $('lbClose');
+  const clamp = x => Math.min(1, Math.max(0, x));
+
+  // ---------- 1. Envelop, tijdlijn en carousel op scroll ----------
+  function update(){
+    const vh = window.innerHeight;
+
+    const scrollInStage = Math.max(0, window.scrollY - stage.offsetTop);
+    const p = clamp(scrollInStage / Math.max(1, stage.offsetHeight - vh));
+    const flapP  = clamp(p / 0.25);
+    const cardP  = 1;
+    const frontP = clamp((p - 0.6) / 0.4);
+
+    const envGone = p >= 0.42;
+    const sn = Math.sin(Math.PI * flapP);
+    flap.style.transform  = `perspective(1200px) translateZ(${14 * sn}px) rotateX(${-180 * flapP}deg)`;
+    flap.style.filter = `drop-shadow(0 ${6 + 16 * sn}px ${6 + 12 * sn}px rgba(40,25,15,${(0.12 + 0.28 * sn).toFixed(2)}))`;
+    shade.style.opacity = (0.3 * sn).toFixed(3);
+    cast.style.opacity = (1.0 * sn).toFixed(3);
+    // onderkant en zijkanten zakken uit beeld zodra de klep omhoog gaat
+    const outP = clamp((p - 0.2) / 0.22);
+    document.querySelectorAll('#env > img, #env > .cast').forEach(el => { el.style.transform = `translate3d(0, ${(outP * 110).toFixed(2)}vh, 0)`; });
+    // zodra de envelop open is, verdwijnt hij meteen uit beeld
+    flap.style.display = envGone ? 'none' : '';
+    front.style.display = envGone ? 'none' : '';
+    const grow = 1;
+    const sc = 0.82 + 0.18 * grow;
+    card.style.transform  = `translate3d(0, ${(1 - cardP) * 30}%, 0) scale(${sc})`;
+    card.style.borderRadius = (14 * (1 - grow)) + 'px';
+    // zijkanten en onderkant zijn één vast geheel; alleen de klep beweegt
+    
+    
+    
+    
+    
+    hint.style.opacity    = String(clamp(1 - p * 6));
+
+    // parallax: zodra de hero vol staat schuiven de lagen met verschillende snelheden
+    // parallax op scroll: de achtergrond beweegt langzaam, de voorgrond sneller; begrensd zodat er geen gaten vallen
+    const pxShift = window.scrollY;
+    document.querySelectorAll('.px-layer').forEach(el => {
+      const d = parseFloat(el.dataset.depth);
+      el.style.transform = `translate3d(0, ${(-Math.min(pxShift * d, window.innerHeight * 0.2)).toFixed(1)}px, 0)`;
+    });
+
+    // tijdlijn: lijn vanaf de stip van elke dag omlaag tot de volgende dag
+    document.querySelectorAll('.tl-day').forEach(day=>{
+      const r = day.getBoundingClientRect();
+      const tp = clamp((vh * 0.75 - r.top) / r.height);
+      day.style.setProperty('--p', tp.toFixed(3));
+    });
+
+    // carousel: pagina blijft staan, fotoboard schuift horizontaal
+    const memScrolled = window.scrollY - memSec.offsetTop;
+    const memTotal = memSec.offsetHeight - vh;
+    const mp = clamp(memScrolled / memTotal);
+    const maxX = Math.max(0, memTrack.scrollWidth - window.innerWidth);
+    memTrack.style.transform = `translate3d(${(-maxX * mp).toFixed(1)}px, 0, 0)`;
+    const count = Math.min(8, Math.floor(mp * 8.0001) + 1);
+    memCount.textContent = `Foto ${count} van 8 · tik om te vergroten 👆`;
+
+    closeBtn.classList.toggle('show', window.scrollY > vh * 0.5);
+  }
+  let ticking = false;
+  window.addEventListener('scroll', ()=>{
+    if(!ticking){ requestAnimationFrame(()=>{ update(); ticking = false; }); ticking = true; }
+  }, {passive:true});
+  window.addEventListener('resize', update);
+  closeBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  // intro-fotokaartjes: tikken geeft een bounce
+  document.querySelectorAll('.float[data-speed]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+      el.classList.add('active');
+      clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove('active'), 1800);
+    });
+    el.addEventListener('animationend', ()=> el.classList.remove('pop'));
+  });
+
+  if(false){ // oude polaroid-shuffle, niet meer in gebruik
+  const shuffleBtn = $('shuffleBtn');
+  const floatEls = Array.from(document.querySelectorAll('.float[data-speed]'));
+  const SLOTS = [
+    {top:'3%', left:'4%', width:'34vw'},
+    {top:'1%', right:'4%', width:'36vw'},
+    {top:'23%', left:'3%', width:'28vw'},
+    {bottom:'3%', right:'4%', width:'34vw'},
+    {bottom:'1%', left:'4%', width:'36vw'},
+    {bottom:'23%', right:'3%', width:'28vw'}
+  ];
+  let polaroidsShuffled = false;
+  // thema-lijst: de foto's rouleren, er zijn er steeds maximaal 4 zichtbaar
+  const PHOTOS = [
+    {t:'Italiaanse vlag op een postkaart', c:'Vlag op postkaart'},
+    {t:'Operagebouw in de avond', c:'Opera 🎭'},
+    {t:'Druiven en een glas rode wijn', c:'Rode wijn 🍷'},
+    {t:'Pizza Margherita', c:'Pizza 🍕'},
+    {t:'Pasta-kaartje', c:'Pasta 🍝'},
+    {t:'Sint-Pieterskoepel', c:'Sint-Pieter'},
+    {t:'Colosseum bij zonsondergang', c:'Colosseum 🌅'},
+    {t:'Trevi-fontein \'s avonds', c:'Trevi ⛲'},
+    {t:'Trastevere bij zonsondergang', c:'Trastevere 🏘️'},
+    {t:'Gianicolo met uitzicht over Rome', c:'Gianicolo 🌇'}
+  ];
+  let photoPtr = 0;
+  // vier ankers: links, rechts, boven, onder; de volgorde wisselt, de plek varieert binnen het anker
+  function pickLayout(){
+    // vier vaste hoeken: linksboven, rechtsboven, linksonder, rechtsonder; alleen formaat en foto wisselen
+    const corners = [
+      {top:'2%', bottom:'', left:'3%', right:''},
+      {top:'2%', bottom:'', left:'', right:'3%'},
+      {top:'', bottom:'3%', left:'3%', right:''},
+      {top:'', bottom:'3%', left:'', right:'3%'}
+    ];
+    const out = floatEls.map(()=>({hide:true, css:{}, t:'', c:''}));
+    for(let k = 0; k < 4; k++){
+      const ph = PHOTOS[(photoPtr + k) % PHOTOS.length];
+      const w = 26 + Math.random() * 8;
+      out[k] = {hide:false, t:ph.t, c:ph.c, css:Object.assign({}, corners[k], {width: w.toFixed(1) + 'vw'})};
+    }
+    photoPtr = (photoPtr + 4) % PHOTOS.length;
+    return out;
+  }
+  function applyLayout(layout){
+    floatEls.forEach((f, i)=>{
+      ['top','bottom','left','right','width'].forEach(k=>{ f.style[k] = ''; });
+      Object.assign(f.style, layout[i].css);
+      f.style.display = layout[i].hide ? 'none' : '';
+      f.querySelector('.pic-img span').textContent = '🎨 ' + layout[i].t;
+      f.querySelector('.pic-cap').textContent = layout[i].c;
+    });
+  }
+  applyLayout(pickLayout());
+  // willekeurige layout: 4 tot 6 foto's zichtbaar, elk op een andere plek en formaat
+  function randomSlots(){
+    const count = 4 + Math.floor(Math.random() * 3);
+    const idx = floatEls.map((_, i)=>i).sort(()=>Math.random() - 0.5);
+    return floatEls.map((_, i)=>{
+      const vis = idx.indexOf(i) < count;
+      const w = 24 + Math.random() * 14;
+      // kaarten landen aan de randen: links, rechts, boven of onder, niet in het midden
+      const side = Math.floor(Math.random() * 4);
+      let x, y;
+      if(side === 0){ x = -3 + Math.random() * 7; y = 5 + Math.random() * 65; }
+      else if(side === 1){ x = (100 - w) - 4 + Math.random() * 7; y = 5 + Math.random() * 65; }
+      else if(side === 2){ x = 4 + Math.random() * (100 - w - 8); y = Math.random() * 6; }
+      else { x = 4 + Math.random() * (100 - w - 8); y = 68 + Math.random() * 8; }
+      return {hide: !vis, css:{top: y.toFixed(1) + '%', bottom:'', left: x.toFixed(1) + 'vw', right:'', width: w.toFixed(1) + 'vw'}};
+    });
+  }
+  shuffleBtn.addEventListener('click', async ()=>{
+    shuffleBtn.disabled = true;
+    polaroidsShuffled = true;
+    // 1. wegvaden
+    const fades = floatEls.map(f=>f.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}));
+    await Promise.all(fades.map(a=>a.finished));
+    // 2. opnieuw schikken, terwijl ze onzichtbaar zijn, met een nieuwe kanteling
+    const shuffled = pickLayout();
+    floatEls.forEach((f, i)=>{
+      ['top','bottom','left','right','width'].forEach(k=>{ f.style[k] = ''; });
+      Object.assign(f.style, shuffled[i].css);
+      f.querySelector('.pic-img span').textContent = '🎨 ' + shuffled[i].t;
+      f.querySelector('.pic-cap').textContent = shuffled[i].c;
+      f.style.display = shuffled[i].hide ? 'none' : '';
+      f.querySelector('.pic').style.setProperty('--r', ((Math.random() * 10) - 5).toFixed(1) + 'deg');
+    });
+    fades.forEach(a=>a.cancel());
+    // 3. van onderen het beeld in, één voor één
+    floatEls.forEach((f, i)=>{
+      f.animate([
+        {transform:'translate3d(0,90vh,0) scale(.7)', opacity:0},
+        {transform:'translate3d(0,0,0) scale(1)', opacity:1}
+      ],{duration:750, delay:i * 110, easing:'cubic-bezier(.2,.9,.3,1.15)', fill:'backwards'});
+    });
+    setTimeout(()=>{ shuffleBtn.disabled = false; }, 750 + floatEls.length * 110);
+  });
+
+  } // einde oude polaroid-shuffle
+
+  // ---------- 2. Lightbox: kaart groeit naar schermvullend ----------
+  let lbFrom = null;
+  function tiltOf(el){ return el.style.getPropertyValue('--r') || '0deg'; }
+  // elke keer dat de polaroid opengaat, krijgt hij een andere kanteling (tussen -6 en 6 graden)
+  function randTilt(){ return ((Math.random() * 12) - 6).toFixed(1) + 'deg'; }
+  function openPic(el){
+    lbFrom = el;
+    const r = el.getBoundingClientRect();
+    const img = el.dataset.img;
+    lbImg.style.backgroundImage = img ? `url("${img}")` : 'none';
+    if(el.dataset.icon){
+      lbPh.innerHTML = '<img src="img/icons/icon-' + el.dataset.icon + '.webp" alt="" style="display:block;width:70%;height:auto;margin:0 auto">';
+      lbPh.style.background = 'none';
+      lbPh.style.boxShadow = 'none';
+    } else {
+      lbPh.textContent = el.dataset.ph || '';
+      lbPh.style.background = '';
+      lbPh.style.boxShadow = '';
+    }
+    lbPh.style.display = img ? 'none' : 'block';
+    lbCap.textContent = el.dataset.caption || '';
+
+    lb.hidden = false;
+    lbCard.classList.remove('full');
+    lbBg.classList.remove('on');
+    lbCard.style.transition = 'none';
+    Object.assign(lbCard.style, {left:r.left+'px', top:r.top+'px', width:r.width+'px', height:r.height+'px', transform:`rotate(${tiltOf(el)})`});
+    void lbCard.offsetWidth;
+    lbCard.style.transition = '';
+    requestAnimationFrame(()=>{
+      lbBg.classList.add('on');
+      const vw = window.innerWidth, vh = window.innerHeight;
+      // polaroid vult de breedte: maximaal 5vw ruimte aan elke kant, en blijft binnen de hoogte
+      const h = Math.min(vh * 0.8, vw * 0.9 * 1.25), w = Math.min(vw * 0.9, h / 1.25);
+      Object.assign(lbCard.style, {left:((vw - w) / 2) + 'px', top:((vh - h) / 2) + 'px', width:w + 'px', height:h + 'px', transform:`rotate(${randTilt()})`});
+    });
+  }
+  function closePic(){
+    const el = lbFrom;
+    if(!el){ lb.hidden = true; return; }
+    const r = el.getBoundingClientRect();
+    lbCard.classList.remove('full');
+    lbBg.classList.remove('on');
+    Object.assign(lbCard.style, {left:r.left+'px', top:r.top+'px', width:r.width+'px', height:r.height+'px', transform:`rotate(${tiltOf(el)})`});
+    setTimeout(()=>{
+      if(lbBg.classList.contains('on')) return;
+      lb.hidden = true;
+      lbFrom = null;
+    }, 620);
+  }
+  document.querySelectorAll('.pic').forEach(el=>{
+    el.addEventListener('click', ()=> openPic(el));
+    el.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPic(el); } });
+  });
+  lbCard.addEventListener('click', closePic);
+  lbBg.addEventListener('click', closePic);
+  lbClose.addEventListener('click', e=>{ e.stopPropagation(); closePic(); });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && !lb.hidden) closePic(); });
+
+  // scroll vast zolang de foto open staat: de pagina blijft precies op zijn plek
+  lb.addEventListener('wheel', e=>{ e.preventDefault(); }, {passive:false});
+  lb.addEventListener('touchmove', e=>{ e.preventDefault(); }, {passive:false});
+
+  // ---------- 3. Reveal ----------
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:0.15});
+
+  // ---------- 4. Dagen + unlock op datum (Rome-tijd) ----------
+  const preview = new URLSearchParams(location.search).has('preview'); // ?preview=1 toont alles
+  function romeDateKey(){
+    const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const g = t => parts.find(p=>p.type===t).value;
+    return `${g('year')}-${g('month')}-${g('day')}`;
+  }
+  const today = romeDateKey();
+
+  // Dagen: drie states per dag (verzegeld → voorpret → terugblik), op basis van de Rome-tijd
+  const VOORPRET_HOUR = 7; // ochtend van de reisdag (exacte tijden nog te bepalen)
+  const TERUG_HOUR = 7;    // ochtend van de volgende dag
+  const DAYS = [
+    { date:'2026-11-26', recapFrom:'2026-11-27', force:'terug', dateLabel:'Do 26 november', emoji:'🛬',
+      intro:{ it:'Benvenuti a Roma!', nl:'Welkom in Rome!', title:'Het avontuur begint!',
+        paras:['Vandaag verruilen we Nederland voor het Italiaanse leven. Een beetje struinen, een beetje ontdekken en vooral lekker genieten.','We beginnen rustig aan, Mamsie. We hebben tenslotte nog vier dagen!'] },
+      recap:{ it:'Che bel inizio!', nl:'Wat een mooi begin!', title:'Onze eerste Italiaanse momentjes',
+        paras:['Van Schiphol naar Rome, van het Sint-Pietersplein naar onze eerste Italiaanse dinertafel bij Camponeschi.','De eerste dag zit erop, Mamsie. En het mooie is: we zijn nog maar net begonnen!'] },
+      blocks:[
+        { name:'Ochtend', items:[
+          {e:'✈️', time:'11:55', text:'Aankomst in Rome. Transfer naar onze B&B bij het Vaticaan.'},
+          {e:'🧭', time:'Na de transfer', text:'Even wennen aan de buurt rond het Vaticaan.'}]},
+        { name:'Middag', items:[
+          {e:'🛏️', time:'14:00', text:'Inchecken en even bijkomen.'},
+          {e:'🍝', time:'Lunch', text:'Lunch bij Airbnb, misschien bij Angelo’s.'}]},
+        { name:'Avond', items:[
+          {e:'🍷', time:'19:30', text:'Ristorante Camponeschi, een winebar.'},
+          {e:'🌙', time:'Terug', text:'Een wandeling terug naar het B&B.'}]}
+      ]},
+    { date:'2026-11-27', recapFrom:'2026-11-28', force:'terug', dateLabel:'Vr 27 november', emoji:'🚲',
+      intro:{ it:'La vita è bella', nl:'Het leven is mooi', title:'Een dag vol verrassingen.',
+        paras:['Vandaag mag je zowel je comfortabele schoenen als je mooiste outfit uit de koffer halen.','Vanavond staat er iets bijzonders op het programma. Iets waarbij je vooral je oren goed open mag houden…','Nieuwsgierig, Mamsie?'] },
+      recap:{ it:'Una giornata speciale', nl:'Een bijzondere dag', title:'Van de fiets naar de opera',
+        paras:['Van fietsen door de Romeinse straatjes tot een avond in het operagebouw. Van comfortabel schoeisel naar chique kleding.','Een dag vol contrasten, mooie muziek en Italiaanse gezelligheid. Nu begrijp je eindelijk waarom die nette outfit mee moest, Mamsie!'] },
+      blocks:[
+        { name:'Ochtend', items:[
+          {e:'🚲', time:'10:15', text:'Fietstocht met Nederlandse gids langs de highlights van Rome. Ongeveer 2,5 uur.'}]},
+        { name:'Middag', items:[
+          {e:'🍝', time:'13:30', text:'Lunch bij Achille al Pantheon.'},
+          {e:'🗺️', time:'Middag', text:'Vrij struinen en even zitten waar het goed is.'},
+          {e:'🛍️', time:'Tussendoor', text:'Even winkelen in de straten rond de Pantheon.'}]},
+        { name:'Avond', items:[
+          {e:'🥂', time:'17:00', text:'Een borrel voor de opera, als we er zin in hebben.'},
+          {e:'🎭', time:'19:00', text:'Opera: The Rake’s Progress.'}]}
+      ]},
+    { date:'2026-11-28', recapFrom:'2026-11-29', force:'terug', dateLabel:'Za 28 november', emoji:'🎂',
+      intro:{ it:'Buon compleanno, Mamsie!', nl:'Gefeliciteerd, Mamsie!', title:'Vandaag ben jij de ster.',
+        paras:['65 jaar jong en midden in Rome. Er zijn vervelendere manieren om jarig te zijn!','Vandaag hebben we een paar extra mooie momentjes voor je in petto. En we beloven je: we zullen het glas meer dan één keer op je heffen.'] },
+      recap:{ it:'Un giorno indimenticabile', nl:'Een onvergetelijke dag', title:'Een verjaardag om nooit te vergeten',
+        paras:['Struinen door Trastevere, genieten van het uitzicht over Rome en samen aan tafel bij Antico Arco.','65 worden doe je maar één keer. En wat vinden we het bijzonder dat we dat hier samen met jou mogen vieren.','Op jou, lieve Mamsie!'] },
+      blocks:[
+        { name:'Ochtend', items:[
+          {e:'😴', time:'Ochtend', text:'Lekker uitslapen. De dag is van jou.'},
+          {e:'🥐', time:'Ontbijt', text:'Wanneer jij wakker bent.'}]},
+        { name:'Middag', items:[
+          {e:'🤔', time:'Lunch', text:'Open. We zoeken het samen uit.'},
+          {e:'🚶', time:'Middag', text:'Struinen door Trastevere, genieten van het uitzicht over Rome.'}]},
+        { name:'Avond', items:[
+          {e:'🥂', time:'Aperitivo', text:'Een glas vooraf.'},
+          {e:'🌃', time:'19:00', text:'Diner bij Antico Arco, met uitzicht over Rome.'}]}
+      ]},
+    { date:'2026-11-29', recapFrom:'2026-11-30', force:'terug', dateLabel:'Zo 29 november', emoji:'🧳',
+      intro:{ it:'Arrivederci, Roma', nl:'Tot ziens, Rome', title:'We zijn nog niet klaar!',
+        paras:['Onze laatste dag is aangebroken, maar voorlopig zijn we nog niet van Rome af.','We gaan vandaag nog even alles uit het Italiaanse leven halen. Inclusief die allerlaatste espresso.'] },
+      recap:{ it:'Alla prossima!', nl:'Tot de volgende keer!', title:'Een stukje Rome mee naar huis',
+        paras:['Nog een rondje door Rome, een bezoek aan het historische centrum en natuurlijk nog één laatste Italiaanse lunch.','Vier dagen zijn voorbijgevlogen. De koffers gaan weer dicht, maar ons Italiaanse reisboek blijft gelukkig open.','Wat was het fijn om dit samen te beleven, Mamsie.'] },
+      blocks:[
+        { name:'Ochtend', items:[
+          {e:'🧳', time:'Ochtend', text:'Uitchecken en een laatste wandeling.'}]},
+        { name:'Middag', items:[
+          {e:'🥗', time:'Lunch', text:'Een laatste lunch.'},
+          {e:'☕', time:'16:00', text:'Como Va?'},
+          {e:'🚕', time:'18:00', text:'Transfer naar de luchthaven.'}]},
+        { name:'Avond', items:[
+          {e:'🛫', time:'20:30', text:'Vlucht naar huis.'}]}
+      ]}
+  ];
+  function romeHour(){
+    return parseInt(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',hourCycle:'h23'}).format(new Date()), 10) % 24;
+  }
+  function stateOf(d){
+    const force = new URLSearchParams(location.search).get('preview'); // ?preview=sealed|voorpret|terug om te testen
+    if(['sealed','voorpret','terug'].includes(force)) return force;
+    if(d.force) return d.force; // handmatig vastgezet: dag 1 toont alleen de voorpret
+    const key = romeDateKey(), h = romeHour();
+    if(key < d.date || (key === d.date && h < VOORPRET_HOUR)) return 'sealed';
+    if(key < d.recapFrom || (key === d.recapFrom && h < TERUG_HOUR)) return 'voorpret';
+    return 'terug';
+  }
+
+  // emoji uit de tijdlijn vervangen door de icoontjes (waar er een past)
+  const ICONS = {'✈':'airplane','\u{1F6EC}':'airplane','\u{1F6EB}':'airplane','\u{1F6B2}':'bicycle','\u{1F382}':'birthday-cake','\u{1F9F3}':'suitcase','\u{1F9ED}':'route-map','\u{1F5FA}':'route-map','\u{1F35D}':'pasta','\u{1F377}':'red-wine','\u{1F942}':'red-wine','\u{1F3AD}':'opera-mask','☕':'espresso','\u{1F6B6}':'walking-boots','\u{1F45F}':'walking-boots','\u{1F9E5}':'coat','☂':'umbrella','\u{1F4F8}':'camera','\u{1F355}':'pizza'};
+  const ic = e => { const n = ICONS[String(e).replace(/️/g,'')]; return n ? `<img class="ci" src="img/icons/icon-${n}.webp" alt="">` : e; };
+  // iconen per dag: verschijnen op de plek van het slotje zodra de dag open is
+  const DAY_ICONS = {
+    '2026-11-26': ['airplane','castel-sant-angelo'],
+    '2026-11-27': ['bicycle','opera-mask','shoes-clutch'],
+    '2026-11-28': ['trastevere','birthday-cake','sun'],
+    '2026-11-29': ['vespa','espresso','ticket']
+  };
+  // Vertaling (Italiaans + Nederlands tussen haakjes) en verhaalblokken, herbruikbaar
+  const storyBlock = s => `<div class="story"><div class="it"><span class="it-t">${s.it}</span> <button class="tr-btn" type="button">Tik voor de vertaling</button><span class="tr-t" hidden>(${s.nl})</span></div><h4 class="story-title">${s.title}</h4>${s.paras.map(p=>`<p>${p}</p>`).join('')}</div>`;
+  // samenvatting per dagdeel, onder het label; drie dagdelen naast elkaar
+  const DAY_SUM = {
+    '2026-11-26': {Ochtend:'Aankomst en transfer naar het Vaticaan.', Middag:'Inchecken, bijkomen en lunch.', Avond:'Eten bij Camponeschi en een wandeling terug.'},
+    '2026-11-27': {Ochtend:'Fietstocht langs de highlights van Rome.', Middag:'Lunch bij Achille al Pantheon en vrij struinen.', Avond:'Een borrel en de opera.'},
+    '2026-11-28': {Ochtend:'Lekker uitslapen, ontbijt wanneer jij wilt.', Middag:'Lunch samen zoeken en struinen door Trastevere.', Avond:'Aperitivo en diner bij Antico Arco.'},
+    '2026-11-29': {Ochtend:'Uitchecken en een laatste wandeling.', Middag:'Laatste lunch, een koffie en de transfer.', Avond:'De vlucht naar huis.'}
+  };
+  // icoon per dagdeel, passend bij wat er die dag gebeurt
+  const BLOCK_ICO = {
+    '2026-11-26': {Ochtend:'airplane', Middag:'suitcase', Avond:'red-wine'},
+    '2026-11-27': {Ochtend:'bicycle', Middag:'pasta', Avond:'opera-mask'},
+    '2026-11-28': {Ochtend:'sun', Middag:'trastevere', Avond:'birthday-cake'},
+    '2026-11-29': {Ochtend:'walking-boots', Middag:'pizza', Avond:'airplane'}
+  };
+  const activities = d => `<div class="tl-cols">${d.blocks.map(b=>`<div class="tl-col"><img class="ci" src="img/icons/icon-${BLOCK_ICO[d.date][b.name]}.webp" alt=""><div class="part">${b.name}</div><p class="sum">${DAY_SUM[d.date][b.name]}</p>${b.items.map(it=>`<div class="tl-item"><span class="time">${it.time}</span>${it.text}</div>`).join('')}</div>`).join('')}</div>`;
+
+  const tl = $('tl');
+  DAYS.forEach((d, i)=>{
+    const st = stateOf(d);
+    const day = document.createElement('div');
+    day.className = 'tl-day state-' + st;
+    const head = st === 'terug'
+      ? {big: '', h: d.recap.title, sub: 'Terugblik'}
+      : st === 'voorpret'
+        ? {big: '', h: d.intro.title, sub: 'Voorpret'}
+        : {big: '<img class="ci" src="img/icons/icon-padlock.webp" alt="">', h: 'Nog even geduld, Mamsie!', sub: ''};
+    let panel = '';
+    if(st === 'voorpret') panel = storyBlock(d.intro);
+    if(st === 'terug') panel = storyBlock(d.recap) + activities(d)
+      + `<button class="recall-btn" type="button" aria-expanded="false">Weet je nog, onze voorpret?</button><div class="recall-panel" hidden>${storyBlock(d.intro)}</div>`
+      + `<div class="ph day-ph"><small>Foto's</small>Ruimte voor herinneringen van deze dag</div>`;
+    day.innerHTML = `
+      <div class="seg"></div>
+      <div class="day-icons">${(st === 'sealed' ? ['padlock'] : (DAY_ICONS[d.date] || [])).map(n=>`<img class="ci" src="img/icons/icon-${n}.webp" alt="">`).join('')}</div>
+      <div class="date"><span class="dag-nr">Dag ${i+1}</span>${d.dateLabel}</div>
+      <div class="node"></div>
+      <button class="tl-head" aria-expanded="false"${st === 'sealed' ? ' disabled' : ''}>
+        <span class="big">${head.big}</span>
+        <h3>${head.h}</h3>
+        <span class="sub">${head.sub}</span>
+        <span class="chev">▾</span>
+      </button>
+      <div class="tl-panel"><div class="tl-panel-inner"><div class="tl-inner">${panel}</div></div></div>`;
+
+    const headBtn = day.querySelector('.tl-head');
+    headBtn.addEventListener('click', ()=>{
+      const open = day.classList.toggle('open');
+      headBtn.setAttribute('aria-expanded', String(open));
+      if(open){
+        setTimeout(()=>{
+          const r = day.getBoundingClientRect();
+          if(r.top < 60 || r.top > window.innerHeight * 0.4) window.scrollBy({top: r.top - 90, behavior:'smooth'});
+        }, 350);
+      }
+    });
+    if(st === 'sealed'){
+      // test: klik op het slotje toont het volledige blok (ontgrendeld), inhoud pas bij klikken ingevuld
+      const dateEl = day.querySelector('.date');
+      dateEl.style.cursor = 'pointer';
+      dateEl.title = 'Test: toon ontgrendeld blok';
+      dateEl.addEventListener('click', ()=>{
+        if(day.dataset.unlocked){
+          // tweede klik: weer op slot, slotje terug, inhoud dicht
+          delete day.dataset.unlocked;
+          day.classList.add('state-sealed');
+          day.classList.remove('open');
+          day.querySelector('.tl-head').setAttribute('aria-expanded', 'false');
+          day.querySelector('.day-icons').innerHTML = '<img class="ci" src="img/icons/icon-padlock.webp" alt="">';
+          day.querySelector('.tl-head .big').innerHTML = '';
+          day.querySelector('.tl-head').disabled = true;
+          day.querySelector('.tl-head h3').textContent = 'Nog even geduld, Mamsie!';
+          day.querySelector('.tl-head .sub').textContent = '';
+          return;
+        }
+        // eerste klik: ontgrendelen, iconen tonen en het blok openen
+        day.dataset.unlocked = '1';
+        day.classList.remove('state-sealed');
+        day.querySelector('.day-icons').innerHTML = (DAY_ICONS[d.date] || []).map(n=>`<img class="ci" src="img/icons/icon-${n}.webp" alt="">`).join('');
+        day.querySelector('.tl-head').disabled = false;
+        day.querySelector('.tl-head .big').innerHTML = '';
+        day.querySelector('.tl-head h3').textContent = d.recap.title;
+        day.querySelector('.tl-head .sub').textContent = '';
+        day.querySelector('.tl-inner').innerHTML = storyBlock(d.recap) + activities(d)
+          + `<button class="recall-btn" type="button" aria-expanded="false">Weet je nog, onze voorpret?</button><div class="recall-panel" hidden>${storyBlock(d.intro)}</div>`
+          + `<div class="ph day-ph"><small>Foto's</small>Ruimte voor herinneringen van deze dag</div>`;
+        day.classList.add('open');
+        day.querySelector('.tl-head').setAttribute('aria-expanded', 'true');
+      });
+    }
+    tl.appendChild(day);
+  });
+
+  // vertaal- en terugblik-knoppen (ook op de vaste tekst)
+  document.addEventListener('click', e=>{
+    const tr = e.target.closest('.tr-btn');
+    if(tr){
+      const t = tr.nextElementSibling;
+      t.hidden = !t.hidden;
+      tr.textContent = t.hidden ? 'Tik voor de vertaling' : 'Verberg de vertaling';
+      return;
+    }
+    const rb = e.target.closest('.recall-btn');
+    if(rb){
+      const p = rb.nextElementSibling;
+      p.hidden = !p.hidden;
+      rb.setAttribute('aria-expanded', String(!p.hidden));
+    }
+  });
+
+  // Alle reveal-elementen, ook die in de tijdlijn
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  update();
+})();
+</script>
+<script>
+/* scroll-trigger: elementen komen in beeld als ze de bovenste 70% van het scherm raken, en verdwijnen weer als je terugscrolt */
+(()=>{
+  const io2 = new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis', e.isIntersecting)), {rootMargin:'0px 0px -30% 0px', threshold:0});
+  document.querySelectorAll('.reveal').forEach(el=>io2.observe(el));
+})();
+</script>
+<script>
+/* elke herinneringsfoto krijgt een eigen, willekeurige kanteling en positie */
+const memIo = new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis', e.isIntersecting)), {rootMargin:'0px 0px -30% 0px', threshold:0});
+document.querySelectorAll('.mem-track .pic').forEach((p,i)=>{
+  p.style.setProperty('--r', (Math.random()*8 - 4).toFixed(1) + 'deg');
+  p.style.setProperty('--y', (Math.random()*24 - 12).toFixed(0) + 'px');
+  p.style.setProperty('--x', (Math.random()*16 - 8).toFixed(0) + 'px');
+  p.style.setProperty('--i', i);
+  p.classList.add('reveal');
+  memIo.observe(p);
+});
+</script>
+<script>
+/* alle tekst minimaal 1.1rem: kleinere teksten worden opgehoogd (iconen en lege elementen blijven zoals ze zijn) */
+(()=>{
+  const MIN = 17.6;
+  document.querySelectorAll('body *').forEach(el=>{
+    if(el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+    const hasText = [...el.childNodes].some(n=>n.nodeType === 3 && n.textContent.trim());
+    if(!hasText) return;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if(fs > 1 && fs < MIN) el.style.fontSize = '1.1rem';
+  });
+})();
+</script>
+<script>
+/* klik op Gefeliciteerd of Mamsie: snel groter, dan langzaam terug */
+(()=>{
+  document.querySelectorAll('.hero-gef, .hero-mam').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      el.animate([
+        {transform:'scale(1)', easing:'ease-out'},
+        {transform:'scale(1.14)', offset:.12, easing:'ease-in-out'},
+        {transform:'scale(.95)', offset:.35, easing:'ease-in-out'},
+        {transform:'scale(1.02)', offset:.6, easing:'ease-in-out'},
+        {transform:'scale(.99)', offset:.8, easing:'ease-in-out'},
+        {transform:'scale(1)'}
+      ],{duration:2000, easing:'linear'});
+    });
+  });
+})();
+</script>
+<script>
+/* alle icoontjes reageren op een klik, net als Gefeliciteerd en Mamsie op de hero */
+(()=>{
+  document.addEventListener('click', e=>{
+    const el = e.target.closest('img.ci');
+    if(!el) return;
+    el.animate([
+      {transform:'scale(1)', easing:'ease-out'},
+      {transform:'scale(1.14)', offset:.12, easing:'ease-in-out'},
+      {transform:'scale(.95)', offset:.35, easing:'ease-in-out'},
+      {transform:'scale(1.02)', offset:.6, easing:'ease-in-out'},
+      {transform:'scale(.99)', offset:.8, easing:'ease-in-out'},
+      {transform:'scale(1)'}
+    ],{duration:2000, easing:'linear'});
+  });
+  const st = document.createElement('style');
+  st.textContent = 'img.ci{cursor:pointer;-webkit-tap-highlight-color:transparent}';
+  document.head.appendChild(st);
+})();
+</script>
+<script>
+/* elk icoontje krijgt zijn eigen moment om in te poppen, zodra het in beeld komt */
+(()=>{
+  const ciIo = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('pop-in'); ciIo.unobserve(e.target); }
+  }), {rootMargin:'0px 0px -12% 0px', threshold:0});
+  const watch = n => {
+    if(n.matches && n.matches('img.ci:not(.seen)')){ n.classList.add('seen'); ciIo.observe(n); }
+    if(n.querySelectorAll) n.querySelectorAll('img.ci:not(.seen)').forEach(el=>{ el.classList.add('seen'); ciIo.observe(el); });
+  };
+  watch(document);
+  // iconen die later worden gemaakt (dagkaarten bij ontgrendelen) ook opnemen
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1) watch(n); })))
+    .observe(document.body, {childList:true, subtree:true});
+})();
+</script>
+<script>
+/* Klaar voor vertrek: tekst uit de iconen halen en in een pop-up tonen bij klikken */
+(()=>{
+  const pop = document.createElement('div');
+  pop.className = 'tip-pop';
+  pop.innerHTML = '<div class="tip-card"><img class="tip-ico" alt=""><h4 class="tip-t"></h4><p class="tip-b"></p></div>';
+  document.body.appendChild(pop);
+  const close = ()=> pop.classList.remove('on');
+  pop.addEventListener('click', close);
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') close(); });
+  document.querySelectorAll('.tips li').forEach((li,i)=>{
+    const bEl = li.querySelector('b');
+    const title = bEl.textContent.trim();
+    const body = li.textContent.replace(bEl.textContent, '').trim();
+    const src = li.querySelector('img').getAttribute('src');
+    li.innerHTML = '<span class="ico"><img class="ci" src="' + src + '" alt=""></span>';
+    li.querySelector('img.ci').style.setProperty('--d', (i * 0.2) + 's');
+    // vaste willekeurige kanteling en lichte verschuiving, net als de polaroids
+    li.querySelector('.ico').style.setProperty('--tr', ((Math.random() * 8) - 4).toFixed(1) + 'deg');
+    li.querySelector('.ico').style.setProperty('--tx', ((Math.random() * 10) - 5).toFixed(0) + 'px');
+    li.setAttribute('role', 'button');
+    li.tabIndex = 0;
+    const open = ()=>{
+      pop.querySelector('.tip-ico').src = src;
+      pop.querySelector('.tip-t').textContent = title;
+      pop.querySelector('.tip-b').textContent = body;
+      pop.classList.add('on');
+    };
+    li.addEventListener('click', ()=>{
+      // zoals de polaroids: bij elke tik een willekeurige kanteling en een klein stukje opzij
+      const ic = li.querySelector('.ico');
+      ic.style.setProperty('--tr', ((Math.random() * 8) - 4).toFixed(1) + 'deg');
+      ic.style.setProperty('--tx', ((Math.random() * 12) - 6).toFixed(0) + 'px');
+      open();
+    });
+    li.addEventListener('keydown', e=>{ if(e.key === 'Enter') open(); });
+  });
+})();
+</script>
+<script>
+/* herinneringsfoto's: icoon in het midden van de illustratie, plaatsnaam in het handschrift van de labels */
+(()=>{
+  const MEM = [
+    {ico:'shoes-clutch', cap:'Shoppen'},
+    {ico:'trevi-fountain', cap:'Trevi-fontein'},
+    {ico:'st-peters-basilica', cap:'Sint-Pietersbasiliek'},
+    {ico:'trastevere', cap:'Trastevere'},
+    {ico:'tiramisu', cap:'Tiramisu'},
+    {ico:'restaurant-terrace', cap:'Leuke terrasjes'},
+    {ico:'pasta', cap:'Veel lekker eten'},
+    {ico:'castel-sant-angelo', cap:"Castel Sant'Angelo"}
+  ];
+  document.querySelectorAll('.mem-track .pic').forEach((p, i)=>{
+    const m = MEM[i];
+    if(!m) return;
+    if(m.ico){ p.querySelector('.pic-img').innerHTML = '<img class="mem-ico ci" src="img/icons/icon-' + m.ico + '.webp" alt="">'; }
+    p.querySelector('.pic-cap').textContent = m.cap;
+    p.dataset.caption = m.cap;
+    if(m.ico) p.dataset.icon = m.ico;
+  });
+})();
+</script>
+<script>
+/* ontgrendelde dagen: lege foto-ruimte vervangen door drie mini-polaroids; bij tikken groeit er een op */
+(()=>{
+  const makePols = ()=>{
+    document.querySelectorAll('.ph.day-ph').forEach(ph=>{
+      const wrap = document.createElement('div');
+      wrap.className = 'dpols';
+      for(let k = 0; k < 3; k++){
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dpol';
+        b.style.setProperty('--r', ((Math.random() * 8) - 4).toFixed(1) + 'deg');
+        b.setAttribute('aria-label', 'Foto ' + (k + 1));
+        b.innerHTML = '<span class="dpol-img"></span>';
+        wrap.appendChild(b);
+      }
+      ph.replaceWith(wrap);
+    });
+  };
+  let bg = null;
+  const closeZoom = ()=>{
+    document.querySelectorAll('.dpol.zoom').forEach(z=>z.classList.remove('zoom'));
+    if(bg){ bg.remove(); bg = null; }
+  };
+  document.addEventListener('click', e=>{
+    const p = e.target.closest('.dpol');
+    if(p){
+      if(p.classList.contains('zoom')){ closeZoom(); return; }
+      closeZoom();
+      bg = document.createElement('div');
+      bg.className = 'dpol-bg';
+      bg.addEventListener('click', closeZoom);
+      document.body.appendChild(bg);
+      p.classList.add('zoom');
+      return;
+    }
+    if(e.target.closest('.dpol-bg')) closeZoom();
+  });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeZoom(); });
+  makePols();
+  new MutationObserver(()=>makePols()).observe(document.getElementById('tl'), {childList:true, subtree:true});
+})();
+</script>
+<script>
+/* slotje of dagiconen aanklikken doet hetzelfde als de datum (ontgrendelen en openklappen); op een open dag klappen de iconen de dag weer in */
+(()=>{
+  document.addEventListener('click', e=>{
+    const ic = e.target.closest('.tl-day .day-icons img');
+    if(!ic) return;
+    const day = ic.closest('.tl-day');
+    if(!day) return;
+    if(day.classList.contains('state-sealed')){
+      const d = day.querySelector('.date');
+      if(d) d.click();
+    } else {
+      const h = day.querySelector('.tl-head');
+      if(h && !h.disabled) h.click();
+    }
+  });
+})();
+</script>
+<script>
+/* dagnummering: de beschriftingen van de dagen zijn vervangen door de nieuwe banners; de datum blijft klikbaar voor het slot */
+(()=>{
+  const banners = ['dag-1', 'dag-2', 'dag-3', 'dag-4'];
+  document.querySelectorAll('.tl-day').forEach((day, i)=>{
+    const d = day.querySelector('.date');
+    if(!d || !banners[i]) return;
+    d.innerHTML = '<img class="dag-banner" src="img/ui/' + banners[i] + '.webp" alt="Dag ' + (i + 1) + '">';
+  });
+})();
+</script>
+<script>
+/* ondertitel: Italiaanse regel vervangen door de Nederlandse vertaling */
+(()=>{
+  const fix = ()=>{
+    document.querySelectorAll('.story .it').forEach(el=>{
+      if(el.dataset.fixed) return;
+      const tr = el.querySelector('.tr-t');
+      if(!tr) return;
+      el.dataset.fixed = '1';
+      const nl = tr.textContent.replace(/^\(|\)$/g, '').trim();
+      // de Italiaanse term blijft staan; de vertaling komt eronder, tussen groene haakjes
+      el.querySelectorAll('.tr-t, .tr-btn').forEach(x=>x.remove());
+      const sub = document.createElement('span');
+      sub.className = 'sub-nl';
+      sub.textContent = '(' + nl + ')';
+      el.appendChild(sub);
+    });
+  };
+  fix();
+  new MutationObserver(fix).observe(document.getElementById('tl'), {childList:true, subtree:true});
+})();
+</script>
+<script>
+/* intro: klik op de envelop opent hem; de klep klapt open, de envelop zakt weg en de hero komt eruit. Daarna is de pagina weer vrij */
+(()=>{
+  const root = document.documentElement;
+  const env = document.getElementById('env');
+  const envBase = document.getElementById('envBase');
+  const flap = document.getElementById('flap');
+  const seal = document.getElementById('seal');
+  const card = document.getElementById('card');
+  const hint = document.getElementById('hint');
+  const layers = [document.getElementById('envLeft'), document.getElementById('envRight'), ...env.querySelectorAll('.lyr.bottom'), envBase];
+  const parts = [env, envBase, flap];
+  let opened = false;
+  /* laden: eerst de envelop en de hero, daarna de rest op de achtergrond. De envelop opent pas als de eerste set klaar is */
+  const eager = ['img/01_papieren_basis.webp','img/02_bovenflap.webp','img/03_ondervouw.webp','img/04_rechtervouw.webp','img/05_linkervouw.webp','img/06_lakzegel_65.webp','img/hero/01_lucht_papier.webp','img/hero/12_vaticaan.webp','img/hero/13_colosseum_tuin.webp','img/hero/09_bloemen_rechtsboven.webp','img/hero/14_feest.webp','img/hero/10_gefeliciteerd.webp','img/hero/11_mamsie_65.webp','img/hero/wall_single.webp'];
+  const later = ['img/icons/icon-airplane.webp','img/icons/icon-bicycle.webp','img/icons/icon-birthday-cake.webp','img/icons/icon-camera.webp','img/icons/icon-castel-sant-angelo.webp','img/icons/icon-coat.webp','img/icons/icon-espresso.webp','img/icons/icon-evening-dress.webp','img/icons/icon-opera-glasses.webp','img/icons/icon-opera-mask.webp','img/icons/icon-padlock.webp','img/icons/icon-pasta.webp','img/icons/icon-pizza.webp','img/icons/icon-red-wine.webp','img/icons/icon-restaurant-terrace.webp','img/icons/icon-route-map.webp','img/icons/icon-shoes-clutch.webp','img/icons/icon-st-peters-basilica.webp','img/icons/icon-suitcase.webp','img/icons/icon-sun.webp','img/icons/icon-ticket.webp','img/icons/icon-tiramisu.webp','img/icons/icon-trastevere.webp','img/icons/icon-trevi-fountain.webp','img/icons/icon-umbrella.webp','img/icons/icon-vespa.webp','img/icons/icon-walking-boots.webp','img/paper.webp','img/reload-seal.webp','img/herlaad-zegel-v3.webp','img/hero/komposities.webp','img/ui/dag-1.webp','img/ui/dag-2.webp','img/ui/dag-3.webp','img/ui/dag-4.webp','img/ui/divider-lemon.webp','img/ui/scene-trastevere-dome.webp','img/ui/tip-frame.webp'];
+  const loadOne = src => { const im = new Image(); im.src = src; return im.decode ? im.decode().catch(()=>{}) : Promise.resolve(); };
+  // de hero-intro start meteen; de afbeeldingen worden alvast geladen
+  Promise.all(eager.map(loadOne)).then(()=>{
+    later.reduce((p, s)=>p.then(()=>loadOne(s)), Promise.resolve());
+  });
+})();
+</script>
+<script>
+/* dagbanners: rustige fade-in zodra de dag in beeld komt */
+(()=>{
+  const io3 = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); io3.unobserve(e.target); } }), {rootMargin:'0px 0px -15% 0px', threshold:0});
+  document.querySelectorAll('.tl-day .date').forEach(el=>io3.observe(el));
+})();
+</script>
+<script>
+/* het gezinsfoto onderaan: schuift met een kleine pop in beeld zodra het zichtbaar wordt */
+(()=>{
+  const io4 = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); io4.unobserve(e.target); } }), {rootMargin:'0px 0px -10% 0px', threshold:0});
+  document.querySelectorAll('.end-foto').forEach(el=>io4.observe(el));
+})();
+</script>
+<script>
+/* koffer: tik op het koffertje, dan poppt de denkwolk rechtsboven op; nog een tik verbergt hem */
+(()=>{
+  const kof = document.querySelector('.koffer-ico');
+  if(!kof) return;
+  const wolk = kof.querySelector('.denkwolk');
+  kof.querySelector('img.ci').addEventListener('click', ()=>{
+    if(wolk.classList.contains('on')){ wolk.classList.remove('on', 'pop'); return; }
+    wolk.classList.remove('pop'); void wolk.offsetWidth; wolk.classList.add('on', 'pop');
+  });
+})();
+</script>
+<script>
+/* camera: tik op het cameraatje, dan poppt de denkwolk rechtsboven op; nog een tik verbergt hem */
+(()=>{
+  const cam = document.querySelector('.cam-wrap');
+  if(!cam) return;
+  const wolk = cam.querySelector('.denkwolk-cam');
+  cam.querySelector('img.ci').addEventListener('click', ()=>{
+    if(wolk.classList.contains('on')){ wolk.classList.remove('on', 'pop'); return; }
+    wolk.classList.remove('pop'); void wolk.offsetWidth; wolk.classList.add('on', 'pop');
+  });
+})();
+</script>
+<script>
+/* reisprogramma: tik op het routeicoon, dan poppt de denkwolk rechtsboven op; nog een tik verbergt hem */
+(()=>{
+  const rt = document.querySelector('.route-ico');
+  if(!rt) return;
+  const wolk = rt.querySelector('.denkwolk-route');
+  rt.querySelector('img.ci').addEventListener('click', ()=>{
+    if(wolk.classList.contains('on')){ wolk.classList.remove('on', 'pop'); return; }
+    wolk.classList.remove('pop'); void wolk.offsetWidth; wolk.classList.add('on', 'pop');
+  });
+})();
+</script>
+<script>
+/* wolkjes: tik op een wolkje om hem groot in het midden te zetten; nog een tik brengt hem terug naar zijn plek */
+(()=>{
+  let cur = null, home = null, bg = null;
+  const zoomOut = ()=>{
+    if(!cur) return;
+    cur.classList.remove('zoom');
+    if(home) home.parent.insertBefore(cur, home.next);
+    cur = null; home = null;
+    if(bg){ bg.remove(); bg = null; }
+  };
+  const zoomIn = w => {
+    zoomOut();
+    home = {parent: w.parentNode, next: w.nextSibling};
+    cur = w;
+    bg = document.createElement('div');
+    bg.className = 'dpol-bg';
+    bg.addEventListener('click', zoomOut);
+    document.body.appendChild(bg);
+    document.body.appendChild(w);
+    w.classList.add('zoom');
+  };
+  document.querySelectorAll('.denkwolk').forEach(w=>{
+    w.addEventListener('click', e=>{
+      e.stopPropagation();
+      if(w.classList.contains('zoom')) zoomOut(); else zoomIn(w);
+    });
+  });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') zoomOut(); });
+})();
+</script>
+<script>
+/* scheidingslijnen: fade-in zodra ze in beeld komen, ook die in de dagen die later openen */
+(()=>{
+  const sel = 'img.divider, .recall-panel';
+  const io5 = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); io5.unobserve(e.target); } }), {rootMargin:'0px 0px -10% 0px', threshold:0});
+  const mark = el => { if(el.dataset.dvw) return; el.dataset.dvw = '1'; io5.observe(el); };
+  const watch = n => {
+    if(n.matches && n.matches(sel)) mark(n);
+    if(n.querySelectorAll) n.querySelectorAll(sel).forEach(mark);
+  };
+  watch(document);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1) watch(n); }))).observe(document.body, {childList:true, subtree:true});
+})();
+</script>
+<script>
+/* de testfunctie die verzegelde dagen met een klik ontgrendelt is uitgeschakeld; de dagen openen alleen nog via de datum of de pagina zelf */
+(()=>{
+  const io6 = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); io6.unobserve(e.target); } }), {rootMargin:'0px 0px -15% 0px', threshold:0});
+  document.querySelectorAll('.tl-day.state-sealed .date').forEach(el=>{
+    const fresh = el.cloneNode(true);
+    fresh.style.cursor = '';
+    fresh.removeAttribute('title');
+    el.replaceWith(fresh);
+    io6.observe(fresh);
+  });
+})();
+</script>
+<script>
+</script>
+<style>
+.tl-day:nth-child(1) .dpols .dpol:not(.zoom){width:100%;margin:0;transform:rotate(-2deg)}
+.tl-day:nth-child(1) .dpols .dpol:nth-child(2):not(.zoom){transform:rotate(1.5deg)}
+.tl-day:nth-child(1) .dpols .dpol:nth-child(3):not(.zoom){transform:rotate(-1deg)}
+.tl-day:nth-child(1) .dpols .trip-cap{display:block;font-size:1.1rem;line-height:1.1;margin-top:4px;text-align:center}
+</style>
+<script>
+/* dag 1: de drie mini-polaroids onder de dagdelen krijgen ochtend (vliegtuig), middag (Sint-Pietersplein) en avond (gelateria) */
+(()=>{
+  const items = [
+    {img:'img/ui/trip-klm.webp', cap:'Andiamo!', cls:'trip-dpol'},
+    {img:'img/ui/plaats-petersplein.webp', cap:'Piazza San Pietro'},
+    {img:'img/ui/plaats-gelateria.webp', cap:'Gelato!'}
+  ];
+  const pols = document.querySelectorAll('.tl-day:nth-child(1) .dpols .dpol');
+  items.forEach((it, i)=>{
+    const b = pols[i];
+    if(!b) return;
+    if(it.cls) b.classList.add(it.cls);
+    b.setAttribute('aria-label', it.cap);
+    b.innerHTML = '<span class="dpol-img"></span><span class="trip-cap">' + it.cap + '</span>';
+    const im = b.querySelector('.dpol-img');
+    im.style.aspectRatio = '4/3';
+    im.style.backgroundImage = 'url("' + it.img + '")';
+    im.style.backgroundSize = 'cover';
+    im.style.backgroundPosition = 'center';
+  });
+})();
+</script>
+<script>
+/* cadeau-wolkje: poppt 1 seconde nadat het cadeau in beeld komt */
+(()=>{
+  const wrap = document.querySelector('.verras-wrap');
+  if(!wrap) return;
+  const wolk = wrap.querySelector('.denkwolk-gift');
+  const io7 = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){
+      io7.unobserve(e.target);
+      setTimeout(()=>{ wolk.classList.add('on', 'pop'); }, 1000);
+    }
+  }), {threshold:0.4});
+  io7.observe(wrap);
+})();
+</script>
+<style>
+.tl-day:nth-child(2) .dpols{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;max-width:320px;margin-left:auto !important;margin-right:auto !important}
+.tl-day:nth-child(2) .dpols .dpol:not(.zoom){width:100%;max-width:140px;justify-self:center;margin:0}
+.tl-day:nth-child(2) .dpols .dpol:nth-child(even):not(.zoom){margin-top:14px}
+.tl-day:nth-child(2) .dpols .dpol:not(.zoom){transform:rotate(var(--r,0deg))}
+.tl-day:nth-child(2) .dpols .trip-cap{font-size:1.1rem;line-height:1.1;margin-top:4px;text-align:center;display:block}
+</style>
+<script>
+/* dag 2: grid van 2 bij 3 met de foto's van de dag; de zesde plek blijft leeg voor later */
+(()=>{
+  const dpols = document.querySelector('.tl-day:nth-child(2) .dpols');
+  if(!dpols) return;
+  const items = [
+    {img:'img/ui/dag2-trevi.webp', cap:'Trevi-fontein'},
+    {img:'img/ui/dag2-fietsen.webp', cap:'Fietsen door Rome'},
+    {img:'img/ui/dag2-colosseum.webp', cap:'Colosseum'},
+    {img:'img/ui/dag2-paard.webp', cap:'Een nieuwe vriend'}
+  ];
+  while(dpols.children.length < 6) dpols.appendChild(dpols.children[0].cloneNode(true));
+  items.forEach((it, i)=>{
+    const b = dpols.children[i];
+    if(!b) return;
+    b.setAttribute('aria-label', it.cap);
+    b.innerHTML = '<span class="dpol-img"></span><span class="trip-cap">' + it.cap + '</span>';
+    const im = b.querySelector('.dpol-img');
+    im.style.aspectRatio = '4/5';
+    im.style.backgroundImage = 'url("' + it.img + '")';
+    im.style.backgroundSize = 'cover';
+    im.style.backgroundPosition = 'center';
+  });
+})();
+</script>
+<script>
+/* dag 3: de naam van het restaurant is nog geheim, dus overal op die dag vervangen door … */
+(()=>{
+  const day = document.querySelector('.tl-day:nth-child(3)');
+  if(!day) return;
+  const walker = document.createTreeWalker(day, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n=>{ if(n.textContent.includes('Antico Arco')) n.textContent = n.textContent.replace(/Antico Arco/g, '…'); });
+})();
+</script>
 </body>
 </html>
